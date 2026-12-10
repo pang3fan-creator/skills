@@ -27,7 +27,7 @@ See [subagents/子代理功能介绍.md](subagents/子代理功能介绍.md) for
 
 | Command | Description |
 |---------|-------------|
-| **docs-audit** | Audit and reorganize `docs/` for progressive disclosure, index coverage, and the AGENTS.md doc-update rule |
+| **docs-audit** | Audit docs against the README-index / `AGENTS.md`-rules / `docs/`-facts split; catch duplicates, orphans, and misplaced content |
 
 ## Reference
 
