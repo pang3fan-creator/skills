@@ -1,34 +1,48 @@
 ---
-description: 按渐进式披露规范审查并整理 docs/：拆分过长文档、补全索引链接、检查 AGENTS.md 的文档更新要求
+description: 按渐进式披露审查文档：AGENTS.md 只放规则、docs/ 放事实、README 做索引；查重复、孤儿、错层
 argument-hint: "[path]"
 ---
 
-# Documentation audit
+# 文档审查
 
-Apply the project's documentation conventions. Default target is `./docs`; use `$ARGUMENTS` when given.
+目标只有一个：**同一条信息只出现一次，出现在最容易用上的那层。**
 
-## Conventions
+默认 `./docs`，给了 `$ARGUMENTS` 就用它。文件名固定：`README.md`、`AGENTS.md`（全大写），`docs/` 小写。
 
-1. **One home.** Documentation pages live under `docs/`. Two files stay at the project root by design: `README.md` (the index) and `AGENTS.md` (agent instructions). Tool configs and generated files are the other exceptions.
-2. **Progressive disclosure.** Every file stays small. The entry file holds a summary and a table of contents; details live in per-section files that link back.
-3. **Index at the root.** The root `README.md` links to the entry files, so any page is reachable in two hops.
-4. **Docs are part of the change.** `AGENTS.md` requires that a behavior change updates its docs. Rules get skipped in practice, so this audit exists.
+## 三层，各管一件事
 
-## Workflow
+| 层 | 文件 | 放什么 | 什么时候加载 |
+|---|---|---|---|
+| 入口 | `README.md` | 这是什么、怎么跑、文档索引 | 人第一次打开 |
+| 规则 | 根 `AGENTS.md` + 各目录 `AGENTS.md` | 必须做/不许做的、判断口径、踩过的坑 | 根：每次会话；子目录：进到那个目录才生效 |
+| 事实 | `docs/**` | 数据模型、决策与理由、运维细节、历史 | 需要时查 |
 
-1. Map the docs: every file under `docs/`, plus the root `README.md` and `AGENTS.md`. Record each file's line count, outbound links, and inbound links. Flag files nothing links to, and links that resolve to nothing.
-2. Check the conventions in order. Later checks depend on the shape the earlier ones produce.
-3. Report before changing anything. One table: convention, file, what is wrong, smallest fix. When a file breaks several conventions, fix the split before the links.
-4. Ask which fixes to apply. Restructuring moves content, so never delete text without approval.
+判据：**规则层写「是什么、去哪查」，不抄字段表、命令清单、算法步骤。** 那些东西的权威在代码和数据里，抄一份就多一份会过期的副本——审查时优先找这种副本。
 
-## Judgement calls
+唯一例外：**红线级的规则可以在出手的地方重复**（删除前确认、可见性默认值这类），那是提醒，不是副本；事实永远只有一份。
 
-- Split when a file holds several sections that stand on their own, and a reader looking for one must scroll past the others. Do not split a file that reads as one argument just to satisfy a line count.
-- "Small" means a reader can hold the file in one or two screens. Length is a symptom; the real test is whether the file has one job.
-- Links are the structure. A split that leaves no link from the entry file has made the docs worse.
-- Keep links relative. Absolute paths break as soon as the repo moves.
-- Do not add empty scaffolding: no index entries for pages that do not exist, no placeholder sections.
+## 检查顺序
 
-## Output
+1. **清点**：所有 `AGENTS.md`（根 + 各目录）与 `docs/**`，记行数、出链、入链
+2. **重复**：同一事实出现在两处 → 留权威处，另一处改成指针
+3. **孤儿**：没人链的文件、指向不存在文件的链接、失效锚点
+4. **错层**：事实在 `AGENTS.md` 里（删，改指针）／规则散落在 `docs/` 里（上收到 `AGENTS.md`）
+5. **过长**：一个文件干几件事就拆；拆完入口必须链得到
 
-Report each convention as PASS or FAIL with evidence, then the fix list. After applying fixes, re-check the link graph: every file reachable, every link resolving.
+## 判据
+
+- 根 `AGENTS.md` 只放「每次都用得上」或「错了代价很大」的规则，其余下沉到目录级
+- `AGENTS.md` 是给 AI 的契约：写祈使句，不写教程；不用「首先」「值得注意的是」
+- 事实层要能被核：数字、命令、字段名以代码或数据为准；核不出的标「历史快照 + 日期」
+- `README.md` 只做索引和最短上手路径，不重述 `docs/` 的内容
+- 拆分不是目的：一个文件只干一件事就合格，别为凑行数拆
+- 链接一律相对路径
+- 没有 `AGENTS.md` 就先建根那份（红线 + 目录地图），别一次铺满
+
+## 流程与输出
+
+先报告后动手：一张表（问题 / 文件 / 最小修法），按「重复 → 错层 → 拆分 → 链接」的顺序处理，前面的会改变后面的形状。
+
+**删任何一段之前先问**——结构改动会挪内容。
+
+改完重跑一遍链接图：每个文件都可达、每个链接都解析、每条锚点都存在。
