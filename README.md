@@ -6,7 +6,6 @@ A collection of agent-agnostic skills, subagents, and commands for AI coding age
 
 | Skill | Description |
 |-------|-------------|
-| **cn-plain-answer** | Constrain Chinese session output to controlled, plain Chinese; explicit `/skill:` invocation only |
 | **content-builder** | Take a keyword from SERP research through an approved outline, human-sounding copy, titles, internal links, and a keyword-density report |
 | **eli5** | Explain a topic as if to a five-year-old |
 | **seo-preflight-gate** | Pre-publish SEO gate: H1, canonical, noindex, hreflang, sitemap, internal links |
