@@ -56,22 +56,18 @@
 
 - `agent-browser`是`Headless`，启动最快、不占窗口；用于批量抓取、`Electron `桌面应用，以及本地资源不够时跑云端浏览器等
 
-`SEO`：
-
-回答`SEO`、`GEO`、关键词、出海相关问题时，不要凭印象编造：
+`SEO`：回答`SEO`、`GEO`、关键词、出海相关问题时，不要凭印象编造
 
 - `seowiki MCP` 查的是自己的知识库，先在这里找现成结论
 
 - `seo-webcafe` 技能查外部的知识库和实时数据，自己的知识库里没有时再用它
 
-`钥匙串`：
-
-常用的 `API_KEY`、`TOKEN` 存在钥匙串里，如 `CLOUDFLARE_API_TOKEN`、`GITHUB_TOKEN`、`VERCEL_API_KEY` 等：
+`钥匙串`：常用的 `API_KEY`、`TOKEN` 存在钥匙串里，如 `CLOUDFLARE_API_TOKEN`、`GITHUB_TOKEN`、`VERCEL_API_KEY` 等
 
 ```bash
 # 1. 看有哪些名字（只列属性，不出密码）
 security dump-keychain | grep '"svce"<blob>=' | grep -E 'TOKEN|API_KEY'
 
 # 2. 知道名字后再取
-security find-generic-password -l "CLOUDFLARE_API_TOKEN" -a "$USER" -w
+security find-generic-password -l "XXX" -a "$USER" -w
 ```
