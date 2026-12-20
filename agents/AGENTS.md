@@ -52,7 +52,7 @@
 
 - `ego-browser`是`Headed`，占用独立窗口，优先使用；独立配置文件，Google 账号常驻登录，日常查数据、读页面、填表单、跑多步脚本都用它
 
-- `magpie-browser MCP`，直接使用 `chrome`；可在如下情况下使用：需要和用户实时同一会话（用户在 `chrome` 里登录的站），或把操作录成视频给用户看
+- `magpie-browser MCP`，直接使用 `chrome`；需要和用户实时同一会话（用户在 `chrome` 里登录的站）或把操作录成视频给用户看时，可使用
 
 - `agent-browser`是`Headless`，启动最快、不占窗口；用于批量抓取、`Electron `桌面应用，以及本地资源不够时跑云端浏览器等
 
@@ -65,7 +65,7 @@
 `钥匙串`：常用的 `API_KEY`、`TOKEN` 存在钥匙串里，如 `CLOUDFLARE_API_TOKEN`、`GITHUB_TOKEN`、`VERCEL_API_KEY` 等
 
 ```bash
-# 1. 看有哪些名字（只列属性，不出密码）
+# 1. 看有哪些名字
 security dump-keychain | grep '"svce"<blob>=' | grep -E 'TOKEN|API_KEY'
 
 # 2. 知道名字后再取
