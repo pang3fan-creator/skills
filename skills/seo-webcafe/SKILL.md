@@ -1,6 +1,6 @@
 ---
 name: seo-webcafe
-description: Operate the seo.web.cafe (哥飞 SEO 工具箱) web UI through a browser to pull live SEO data rather than advice, including keyword difficulty (哥飞版 KD), keyword ideas, demand translation, SERP breakdowns, competitor traffic keywords, domain DR and availability, domain history, website valuation, backlink price checks, AdSense pre-checks, on-page audits, page coaching, Google Trends, Stripe checkout referral leaderboard. Runs on the account's daily web credits, never on paid API tokens (no wc_mcp_ token, no wallet spend). Use when the user wants real SEO numbers or mentions seo.web.cafe, 哥飞工具箱, 哥飞版 KD, 「查一下这个词的难度」「这个词能做吗」「这个站靠什么词吃流量」「这个域名值多少钱」「这个域名能不能注册」「帮我选词」「拆解竞品」「页面体检」「看看这条外链值不值」, even if they only hand over a keyword or domain without naming a tool. Whenever a number, score, traffic figure or price is involved, check it here instead of estimating. Do not use for SEO methodology, content writing or audits that need no live data (those are seo-audit / ai-seo / programmatic-seo / content-builder).
+description: 用浏览器操作 seo.web.cafe（哥飞 SEO 工具箱）查实时 SEO 数据：关键词难度 KD、拓词、需求翻译、SERP、竞品流量词、DR、域名历史、估值、外链、AdSense 预检、页面体检、趋势。用户问「这个词难不难」「这个站靠什么词吃流量」「这个域名值多少钱」或要真实 SEO 数字时使用；不用于方法论、写作或不需要数据的审计。
 ---
 
 # 哥飞 SEO 工具箱（网页版）

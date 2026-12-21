@@ -61,3 +61,11 @@
 - `seowiki MCP` 查的是自己的知识库，先在这里找现成结论
 
 - `seo-webcafe` 技能查外部的知识库和实时数据，自己的知识库里没有时再用它
+
+`Skills`：
+
+- `content-builder`：新建或改写内容页时先加载
+
+- `seo-preflight-gate`：页面发布、上线前先加载
+
+- `eli5`：要把话题讲到五岁小孩能懂时先加载

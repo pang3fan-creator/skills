@@ -1,6 +1,6 @@
 ---
 name: content-builder
-description: Take a keyword and drive it all the way to a published page — SERP research for real intent, an outline the user approves, copy that reads like a human wrote it, then titles, internal links and a computed keyword-density report. Make sure to use this skill whenever the user wants to create new content or a new page, mentions targeting a keyword, asks "what should this page be about", plans a content calendar, asks for a content outline, or just hands over a keyword and says "write something" — including template pages, landing pages, blog posts, comparison pages and legal pages. It also covers casual Chinese requests like 「帮我按这个词写个落地页」「写一篇关于 AI 换脸的文章」「这个词能写什么内容」, even when the user never says SEO. Do not use it to diagnose or fix existing pages (that is seo-audit), for structured-data-only work (that is schema), or to optimize content for AI answer engines specifically (that is ai-seo).
+description: Build or rewrite a content page from a keyword — SERP research, outline, copy, titles, internal links, keyword-density report. Use when the user wants new or rewritten content (landing, article, comparison, template page), says "write a page for this keyword" or "what content fits this keyword", even without mentioning SEO. Not for diagnosing existing pages (seo-audit).
 ---
 
 # Content Builder
