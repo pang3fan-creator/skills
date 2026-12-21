@@ -1,31 +1,31 @@
 #!/usr/bin/env node
 /**
- * Keyword density for a page, using the long-tail aware formula:
+ * 计算页面的关键词密度，使用长尾感知公式：
  *
  *   density = (occurrences x keyword_length) / total_words
  *   occurrences = total_words x target_density / keyword_length
  *
- * keyword_length counts real words as 1 and function words
- * (prepositions, articles, conjunctions) as 0.5, so "PDF to Word" is 2.5.
+ * keyword_length 中实词记 1、虚词（介词、冠词、连词）记 0.5，
+ * 所以 "PDF to Word" 的长度是 2.5。
  *
- * Zero dependencies. Usage:
+ * 零依赖。用法：
  *
  *   node density.mjs --keyword "PDF to Word" --words 1000
  *   node density.mjs --keyword "horario de clases" --text body=page.html
  *   node density.mjs --keyword "class schedule" --text body=out.html --text faq=faq.txt --json
  *
- * --text accepts a file path, "label=path", or "-" for stdin. Repeatable:
- * each slice is reported on its own line, plus a combined total.
+ * --text 接受文件路径、"label=path"，或 "-" 表示从 stdin 读取。可重复：
+ * 每个切片单独一行报告，并给出合计。
  *
- * Other flags:
- *   --target 0.02            target density (default 2%)
- *   --band 0.01,0.03         acceptable range (default 1%-3%)
- *   --lang en|es             function-word list preset (default en)
- *   --function-words "a,the" override the preset
- *   --words 1000             skip extraction and use this word count
- *   --min-sample 300         below this word count only the raw hit count is
- *                            meaningful, so no verdict is issued
- *   --json                   machine-readable output
+ * 其他参数：
+ *   --target 0.02            目标密度（默认 2%）
+ *   --band 0.01,0.03         合理区间（默认 1%–3%）
+ *   --lang en|es             虚词表预设（默认 en）
+ *   --function-words "a,the" 覆盖预设词表
+ *   --words 1000             跳过提取，直接使用该字数
+ *   --min-sample 300         低于该字数时只有原始命中数有意义，
+ *                            因此不给结论
+ *   --json                   输出 JSON，供程序读取
  */
 
 import fs from "node:fs";
@@ -33,21 +33,21 @@ import path from "node:path";
 
 const FUNCTION_WORDS = {
   en: [
-    // articles
+    // 冠词
     "a", "an", "the",
-    // conjunctions
+    // 连词
     "and", "or", "but", "nor", "so", "yet", "because", "if", "while",
-    // prepositions
+    // 介词
     "of", "to", "in", "on", "at", "for", "with", "by", "from", "into",
     "over", "under", "about", "after", "before", "between", "during",
     "without", "against", "through", "per", "as",
   ],
   es: [
-    // artículos
+    // 冠词
     "el", "la", "los", "las", "un", "una", "unos", "unas",
-    // conjunciones
+    // 连词
     "y", "e", "o", "u", "pero", "sino", "aunque", "porque", "que", "si",
-    // preposiciones
+    // 介词
     "de", "del", "a", "al", "en", "con", "por", "para", "sin", "sobre",
     "entre", "desde", "hasta", "hacia", "según", "contra", "durante",
   ],
@@ -57,7 +57,7 @@ const parseArgs = (argv) => {
   const args = { text: [] };
   for (let i = 0; i < argv.length; i += 1) {
     const token = argv[i];
-    if (!token.startsWith("--")) throw new Error(`Unexpected argument: ${token}`);
+    if (!token.startsWith("--")) throw new Error(`未知参数：${token}`);
     const key = token.slice(2);
     if (key === "json") {
       args.json = true;
@@ -65,7 +65,7 @@ const parseArgs = (argv) => {
     }
     const value = argv[i + 1];
     if (value === undefined || value.startsWith("--")) {
-      throw new Error(`Missing value for --${key}`);
+      throw new Error(`缺少 --${key} 的参数值`);
     }
     i += 1;
     if (key === "text") args.text.push(value);
@@ -86,7 +86,7 @@ const decodeEntities = (html) =>
     .replace(/&#x2F;/gi, "/")
     .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)));
 
-/** Strip markup so we only count text a reader (and a crawler) can see. */
+/** 去掉标记，只统计读者（和爬虫）能看到的文本。 */
 const toVisibleText = (raw) => {
   let text = raw;
   if (/<html|<body|<div|<p\b|<section/i.test(text)) {
@@ -131,11 +131,11 @@ const pct = (value) => `${(value * 100).toFixed(2)}%`;
 
 const main = () => {
   const args = parseArgs(process.argv.slice(2));
-  if (!args.keyword) throw new Error("--keyword is required");
+  if (!args.keyword) throw new Error("--keyword 必填");
 
   const lang = args.lang ?? "en";
   const preset = FUNCTION_WORDS[lang];
-  if (!preset) throw new Error(`Unknown --lang "${lang}" (known: ${Object.keys(FUNCTION_WORDS).join(", ")})`);
+  if (!preset) throw new Error(`未知的 --lang "${lang}"（已知：${Object.keys(FUNCTION_WORDS).join("、")}）`);
   const functionWords = new Set(
     args["function-words"]
       ? args["function-words"].split(",").map((w) => w.trim().toLowerCase()).filter(Boolean)
@@ -151,8 +151,8 @@ const main = () => {
 
   const slices = [];
   if (args.text.length === 0) {
-    if (!args.words) throw new Error("Pass --words N or at least one --text");
-    slices.push({ label: "page", words: Number(args.words), occurrences: null });
+    if (!args.words) throw new Error("请传 --words N，或至少一个 --text");
+    slices.push({ label: "整页", words: Number(args.words), occurrences: null });
   } else {
     for (const entry of args.text) {
       const [label, file] = entry.includes("=")
@@ -175,9 +175,8 @@ const main = () => {
     return [low, high];
   };
 
-  // Density is meaningless on a short slice: two hits in 26 words is not
-  // "19% too high", it is simply a small sample. Below the threshold we report
-  // the raw count and withhold the verdict on purpose.
+  // 短切片上的密度没有意义：26 个词里命中两次不能叫「19% 偏高」，
+  // 那只是样本太小。低于阈值时按设计只报原始命中数、不给结论。
   const isSmallSample = (words) => words < minSample;
 
   const verdictFor = (words, occurrences) => {
@@ -187,6 +186,14 @@ const main = () => {
     if (density < bandLow) return "TOO LOW";
     if (density > bandHigh) return "TOO HIGH";
     return "ok";
+  };
+
+  const VERDICT_LABEL = {
+    "n/a": "不适用",
+    "small sample": "样本太小",
+    "TOO LOW": "偏低",
+    "TOO HIGH": "偏高",
+    "ok": "正常",
   };
 
   const totalWords = slices.reduce((sum, slice) => sum + slice.words, 0);
@@ -228,24 +235,29 @@ const main = () => {
     return;
   }
 
+  const displayWidth = (text) =>
+    [...text].reduce((width, ch) => width + (ch.codePointAt(0) > 0x2e7f ? 2 : 1), 0);
+  const padRight = (text, width) => text + " ".repeat(Math.max(0, width - displayWidth(text)));
+  const padLeft = (text, width) => " ".repeat(Math.max(0, width - displayWidth(text))) + text;
+
   const lines = [
-    `keyword: "${args.keyword}"`,
-    `length: ${length} (${args.keyword.trim().split(/\s+/).length} words, function words at 0.5)`,
-    `target: ${pct(target)}   band: ${pct(bandLow)}-${pct(bandHigh)}`,
+    `关键词："${args.keyword}"`,
+    `长度：${length}（${args.keyword.trim().split(/\s+/).length} 个词，虚词按 0.5 计）`,
+    `目标：${pct(target)}   区间：${pct(bandLow)}-${pct(bandHigh)}`,
     "",
-    "slice                        words   hits   density   target hits   band",
+    `${padRight("切片", 27)}${padLeft("字数", 6)}${padLeft("命中", 6)}${padLeft("密度", 9)}${padLeft("建议命中（区间）", 17)}  结论`,
   ];
   for (const slice of slices) {
     const small = isSmallSample(slice.words);
     const [low, high] = bounds(slice.words);
     lines.push(
       [
-        `  ${slice.label}`.padEnd(27),
-        String(slice.words).padStart(5),
-        String(slice.occurrences ?? "-").padStart(6),
-        (slice.occurrences === null ? "-" : pct((slice.occurrences * length) / slice.words)).padStart(9),
-        (small ? "small sample" : `${suggest(slice.words)} (${low}-${high})`).padStart(13),
-        `  ${verdictFor(slice.words, slice.occurrences)}`,
+        padRight(`  ${slice.label}`, 27),
+        padLeft(String(slice.words), 6),
+        padLeft(String(slice.occurrences ?? "-"), 6),
+        padLeft(slice.occurrences === null ? "-" : pct((slice.occurrences * length) / slice.words), 9),
+        padLeft(small ? "样本太小" : `${suggest(slice.words)} (${low}-${high})`, 17),
+        `  ${VERDICT_LABEL[verdictFor(slice.words, slice.occurrences)]}`,
       ].join(""),
     );
   }
@@ -254,16 +266,16 @@ const main = () => {
     const [low, high] = bounds(totalWords);
     lines.push(
       [
-        "  TOTAL".padEnd(27),
-        String(totalWords).padStart(5),
-        String(totalOccurrences ?? "-").padStart(6),
-        (totalOccurrences === null ? "-" : pct((totalOccurrences * length) / totalWords)).padStart(9),
-        (small ? "small sample" : `${suggest(totalWords)} (${low}-${high})`).padStart(13),
-        `  ${verdictFor(totalWords, totalOccurrences)}`,
+        padRight("  合计", 27),
+        padLeft(String(totalWords), 6),
+        padLeft(String(totalOccurrences ?? "-"), 6),
+        padLeft(totalOccurrences === null ? "-" : pct((totalOccurrences * length) / totalWords), 9),
+        padLeft(small ? "样本太小" : `${suggest(totalWords)} (${low}-${high})`, 17),
+        `  ${VERDICT_LABEL[verdictFor(totalWords, totalOccurrences)]}`,
       ].join(""),
     );
   }
-  lines.push("", "Aim for the target; treat the band as the guardrail, and let the prose win ties.");
+  lines.push("", "以目标为中心；区间只是护栏，句子通顺优先。");
   process.stdout.write(`${lines.join("\n")}\n`);
 };
 

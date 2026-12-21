@@ -1,18 +1,13 @@
-# Context: eval-8 (client-only-internal-link)
+# 上下文：eval-8（client-only-internal-link）
 
-**Target production URL:** https://example.com/tools/outreach-helper
+**目标生产 URL：** https://example.com/tools/outreach-helper
 
-This is a single-language (English) tool page. hreflang does not apply.
+这是一个单语言（英文）工具页。hreflang 不适用。
 
-**HTTP status:** HTTP 200, no redirects. No X-Robots-Tag header.
+**HTTP 状态：** HTTP 200，无重定向。没有 X-Robots-Tag 响应头。
 
-**Important:** the site is an SPA. The internal listing page (index.html) renders
-its navigation and tool links entirely with client-side JavaScript — there is NO
-server-rendered `<a href>` pointing to `/tools/outreach-helper` in the raw HTML.
-The only link to the target exists inside a JS string that runs after hydration.
+**重要：** 站点是 SPA。站内列表页（index.html）的导航和工具链接完全由客户端 JavaScript 渲染——原始 HTML 里没有指向 `/tools/outreach-helper` 的服务器渲染 `<a href>`。唯一指向目标的链接在客户端水合后运行的 JS 字符串里。
 
-**Sitemap:** includes the target URL.
+**Sitemap：** 包含目标 URL。
 
-Per the skill's check 7 rule, a page that only has a client-side-rendered link
-in is FAIL (weak), because a crawler that does not execute JavaScript may not
-see that link as a crawl path.
+按技能的第 7 项检查规则，只有客户端渲染入链的页面判 FAIL（weak），因为不执行 JavaScript 的爬虫可能看不到这条链接，不会把它当作抓取路径。

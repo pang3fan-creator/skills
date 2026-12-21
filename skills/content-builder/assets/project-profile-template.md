@@ -43,7 +43,7 @@
 ## 5. 验收命令
 
 ```bash
-<install/typecheck/lint/test/build commands, in the order the project runs them>
+<安装 / 类型检查 / lint / 测试 / 构建命令，按项目实际执行顺序填写>
 ```
 
 要在构建产物而不是源码里检查的东西：`<例如「验证 locale X 渲染出的 HTML，而不是组件」>`

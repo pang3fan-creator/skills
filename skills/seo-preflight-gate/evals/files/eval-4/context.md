@@ -1,15 +1,11 @@
-# Context: eval-4 (wrong-canonical)
+# 上下文：eval-4（wrong-canonical）
 
-**Target production URL:** https://example.com/tools/keyword-extractor
+**目标生产 URL：** https://example.com/tools/keyword-extractor
 
-This is a single-language (English) tool page. hreflang does not apply.
+这是一个单语言（英文）工具页。hreflang 不适用。
 
-**HTTP status:** HTTP 200, no redirects. No X-Robots-Tag header.
+**HTTP 状态：** HTTP 200，无重定向。没有 X-Robots-Tag 响应头。
 
-**Important:** the canonical `<link rel="canonical">` in page.html points to a
-DIFFERENT URL than the target — it points to
-https://example.com/tools/keyword-analyzer (a similar but distinct tool page).
-This is a bug that would cause Google to treat the wrong URL as canonical.
+**重要：** page.html 里的 canonical `<link rel="canonical">` 指向的 URL 与目标不同——它指向 https://example.com/tools/keyword-analyzer（一个相似但不同的工具页）。这个 bug 会让 Google 把错误的 URL 当作 canonical。
 
-**Sitemap:** includes the target URL. The tools listing page links to it via a
-regular `<a href>`.
+**Sitemap：** 包含目标 URL。工具列表页用常规 `<a href>` 链接到它。

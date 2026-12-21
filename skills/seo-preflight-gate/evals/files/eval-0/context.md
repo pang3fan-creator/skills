@@ -1,15 +1,11 @@
-# Context: eval-0 (sr-fully-compliant)
+# 上下文：eval-0（sr-fully-compliant）
 
-**Target production URL:** https://example.com/blog/building-a-backlink-checker
+**目标生产 URL：** https://example.com/blog/building-a-backlink-checker
 
-This is an English article page. The site is single-language (English only), so
-hreflang does not apply — there are no sibling translations.
+这是一个英文文章页。站点是单语言（仅英文），因此 hreflang 不适用——没有兄弟翻译版本。
 
-**HTTP status:** the production URL returns HTTP 200 from a single request
-(no redirects). No X-Robots-Tag header is sent.
+**HTTP 状态：** 生产 URL 单次请求返回 HTTP 200（无重定向）。未发送 X-Robots-Tag 响应头。
 
-**Sitemap:** the site has one sitemap, `sitemap.xml`, which includes this exact
-URL. An internal blog listing page links to this article via a regular `<a href>`.
+**Sitemap：** 站点只有一个 sitemap，即 `sitemap.xml`，其中包含这个精确 URL。站内博客列表页用常规 `<a href>` 链接到这篇文章。
 
-The page is fully server-side rendered. The `<title>`, `<h1>`, and body text are
-all present in the raw server HTML that you are given (page.html).
+页面完全服务端渲染。`<title>`、`<h1>` 和正文文本都在给定的原始服务器 HTML（page.html）里。

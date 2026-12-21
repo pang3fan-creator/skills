@@ -1,15 +1,12 @@
-# Context: eval-2 (missing-hreflang-pair)
+# 上下文：eval-2（missing-hreflang-pair）
 
-**Target production URL:** https://example.com/blog/what-is-nofollow
+**目标生产 URL：** https://example.com/blog/what-is-nofollow
 
-This is a bilingual site. The English article has a Chinese sibling at:
+这是双语站点。英文文章有一个中文兄弟页：
 https://example.com/zh/blog/what-is-nofollow
 
-**HTTP status:** HTTP 200, no redirects. No X-Robots-Tag header.
+**HTTP 状态：** HTTP 200，无重定向。没有 X-Robots-Tag 响应头。
 
-**Sitemap:** the English URL appears in sitemap.xml. A blog listing page links to
-the English article via a regular `<a href>`.
+**Sitemap：** 英文 URL 出现在 sitemap.xml 中。博客列表页用常规 `<a href>` 链接到英文文章。
 
-**Important:** the page's `<head>` in page.html is missing the required
-`x-default` hreflang and does not correctly pair the English and Chinese
-versions. Inspect the raw server HTML carefully.
+**重要：** page.html 里的 `<head>` 缺少必需的 `x-default` hreflang，而且没有正确配对英文和中文版本。仔细检查原始服务器 HTML。

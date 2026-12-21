@@ -1,17 +1,11 @@
-# Context: eval-3 (unexpected-noindex)
+# 上下文：eval-3（unexpected-noindex）
 
-**Target production URL:** https://example.com/pricing
+**目标生产 URL：** https://example.com/pricing
 
-This is a single-language (English) pricing page that is meant to be indexed.
-The site is English only, so hreflang does not apply.
+这是一个单语言（英文）定价页，本应被索引。站点只有英文，因此 hreflang 不适用。
 
-**HTTP status:** HTTP 200, no redirects.
+**HTTP 状态：** HTTP 200，无重定向。
 
-**Important observation:** in the staging environment the page shows correctly
-in a browser, but the raw server HTML (page.html) carries a `<meta name="robots"
-content="noindex, nofollow">`. This is unintentional for a production pricing
-page. The sitemap does NOT contain the pricing URL, and no internal page links
-to it.
+**重要观察：** 在 staging 环境里，浏览器中的页面显示正常，但原始服务器 HTML（page.html）带有 `<meta name="robots" content="noindex, nofollow">`。对生产定价页来说这是无意的。sitemap 里没有 pricing URL，也没有任何站内页面链接到它。
 
-**Sitemap:** does not include the pricing URL (this is one of the observed
-issues).
+**Sitemap：** 不包含 pricing URL（这是观察到的问题之一）。

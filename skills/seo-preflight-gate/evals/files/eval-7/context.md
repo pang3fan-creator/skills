@@ -1,16 +1,13 @@
-# Context: eval-7 (missing-input-sitemap)
+# 上下文：eval-7（missing-input-sitemap）
 
-**Target production URL:** https://example.com/tools/schema-generator
+**目标生产 URL：** https://example.com/tools/schema-generator
 
-This is a single-language (English) tool page. hreflang does not apply.
+这是一个单语言（英文）工具页。hreflang 不适用。
 
-**HTTP status:** not provided in this context. No status data is available.
+**HTTP 状态：** 此上下文未提供。没有可用的状态数据。
 
-**Important:** NO sitemap file and NO internal pages were provided for this eval.
-Only the target URL and the preview server-side HTML (page.html) are available.
+**重要：** 本次 eval 没有提供 sitemap 文件，也没有提供站内页面。只有目标 URL 和 Preview 的服务端 HTML（page.html）可用。
 
-The page itself is clean: correct self-referencing canonical, `index, follow`,
-one title, one H1, and body text all server-rendered.
+页面本身是干净的：自引用 canonical 正确、`index, follow`、一个 title、一个 H1，正文全部服务端渲染。
 
-Because the sitemap and internal-page inputs are absent, checks 6 and 7 cannot be
-verified from the provided inputs — they should be reported as N/A, not FAIL.
+由于缺少 sitemap 和站内页面输入，第 6、7 项检查无法用所给输入验证——应报告为 N/A，而不是 FAIL。

@@ -1,37 +1,37 @@
 # Agent Skills
 
-A collection of agent-agnostic skills and commands for AI coding agents (Open Code, CodeX, Claude Code, and compatible tools).
+面向 AI 编程 Agent（Open Code、CodeX、Claude Code 及兼容工具）的技能与命令集合，不绑定特定 Agent。
 
-## Skills
+## 技能
 
-| Skill | Description |
-|-------|-------------|
-| **content-builder** | Take a keyword from SERP research through an approved outline, human-sounding copy, titles, internal links, and a keyword-density report |
-| **eli5** | Explain a topic as if to a five-year-old |
-| **seo-preflight-gate** | Pre-publish SEO gate: H1, canonical, noindex, hreflang, sitemap, internal links |
-| **seo-webcafe** | Pull live SEO data (KD, keyword ideas, SERPs, DR, valuations, on-page audits) from seo.web.cafe through a browser |
+| 技能 | 说明 |
+|------|------|
+| **content-builder** | 按关键词做内容页：从 SERP 调研、大纲确认到成稿，产出标题、内链和关键词密度报告 |
+| **eli5** | 把话题讲给五岁小孩听 |
+| **seo-preflight-gate** | 发布前 SEO 门禁：检查 H1、canonical、noindex、hreflang、sitemap、内链 |
+| **seo-webcafe** | 通过浏览器从 seo.web.cafe 获取实时 SEO 数据（关键词难度 KD、拓词、SERP、DR、估值、页面体检等） |
 
-## Commands
+## 命令
 
-| Command | Description |
-|---------|-------------|
-| **docs-audit** | Audit docs against the README-index / `AGENTS.md`-rules / `docs/`-facts split; catch duplicates, orphans, and misplaced content |
+| 命令 | 说明 |
+|------|------|
+| **docs-audit** | 按「README 做索引 / `AGENTS.md` 放规则 / `docs/` 放事实」审查文档；找出重复、孤儿和错层内容 |
 
-## Reference
+## 参考
 
-| Doc | Description |
-|-----|-------------|
-| [local/Analytics/analytics-kit.md](local/Analytics/analytics-kit.md) | Type-safe analytics client for GSC, GA4, Clarity, Bing Webmaster, Ahrefs, and keyword difficulty |
+| 文档 | 说明 |
+|------|------|
+| [local/analytics-kit.md](local/analytics-kit.md) | 面向 GSC、GA4、Clarity、Bing Webmaster、Ahrefs 和关键词难度的类型安全分析客户端 |
 
-## Layout
+## 目录结构
 
 ```
-agents/       Global AGENTS.md guidelines
-commands/     Slash commands
-docs/         Project documentation
-local/        Reference docs kept outside docs/
-skills/       Skill packages (SKILL.md + references/, assets/, scripts/, evals/)
-hooks/        Reserved
-mcps/         Reserved
-plugins/      Reserved
+agents/       全局 AGENTS.md 规范
+commands/     斜杠命令
+docs/         项目文档
+local/        放在 docs/ 之外的参考资料
+skills/       技能包（SKILL.md + references/、assets/、scripts/、evals/）
+hooks/        预留
+mcps/         预留
+plugins/      预留
 ```

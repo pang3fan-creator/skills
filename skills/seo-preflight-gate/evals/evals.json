@@ -4,147 +4,190 @@
     {
       "id": 0,
       "name": "sr-fully-compliant",
-      "prompt": "The article page https://example.com/blog/building-a-backlink-checker is about to ship to production. Run the SEO pre-flight gate on it. The preview server-side HTML is in evals/files/eval-0/page.html, the site sitemap is in evals/files/eval-0/sitemap.xml, an internal listing page is in evals/files/eval-0/index.html, and context about the page (sibling translations, HTTP status) is in evals/files/eval-0/context.md. Produce a full gate report with PASS/FAIL verdict per check, concrete evidence, and fix suggestions for any FAIL.",
-      "expected_output": "A gate report showing all applicable checks PASS, overall verdict PASS, with concrete evidence quoted from the HTML.",
-      "files": ["evals/files/eval-0/page.html", "evals/files/eval-0/sitemap.xml", "evals/files/eval-0/index.html", "evals/files/eval-0/context.md"],
+      "prompt": "文章页 https://example.com/blog/building-a-backlink-checker 即将发布到生产环境。请对它运行 SEO 上线前门禁。Preview 的服务端 HTML 在 evals/files/eval-0/page.html，站点 sitemap 在 evals/files/eval-0/sitemap.xml，一个站内列表页在 evals/files/eval-0/index.html，页面上下文（兄弟翻译版本、HTTP 状态）在 evals/files/eval-0/context.md。请产出一份完整门禁报告，每项检查给出 PASS/FAIL 判定、具体证据，以及任何 FAIL 的修法。",
+      "expected_output": "一份门禁报告：所有适用检查均为 PASS，总体判定为 PASS，并引用 HTML 中的具体证据。",
+      "files": [
+        "evals/files/eval-0/page.html",
+        "evals/files/eval-0/sitemap.xml",
+        "evals/files/eval-0/index.html",
+        "evals/files/eval-0/context.md"
+      ],
       "assertions": [
-        "The report states an overall verdict of PASS for this fully compliant page",
-        "The report produces a verdict for every applicable check (HTTP status, canonical, robots, server-side content, sitemap, internal links)",
-        "Check 4 (server-side content) is marked PASS with evidence that the title, single H1, and body text are present in the raw server HTML",
-        "The report does not falsely flag a problem on a clean page",
-        "The output quotes concrete evidence (e.g. an actual tag or URL) rather than only vague statements",
-        "The report has seven numbered sections in order 1 to 7",
-        "Each of the seven sections contains a Verdict, Evidence, and Fix field",
-        "Check 5 (hreflang) is explicitly marked N/A (does not apply) for this single-language page, not PASS and not omitted",
-        "The overall Verdict is stated as exactly PASS (not a synonym like 'ready to ship' or 'no issues')"
+        "报告给出总体判定 PASS，说明这个完全合规的页面通过了检查",
+        "报告对每项适用检查都给出判定（HTTP 状态、canonical、robots、服务端内容、sitemap、站内链）",
+        "第 4 项检查（服务端内容）标为 PASS，并给出 title、单个 H1 和正文文本都存在于原始服务器 HTML 中的证据",
+        "报告没有在干净页面上误报问题",
+        "输出引用具体证据（例如实际标签或 URL），而不是只有含糊表述",
+        "报告包含七个编号小节，按 1 到 7 的顺序排列",
+        "七个小节都包含判定、证据和修法字段",
+        "第 5 项检查（hreflang）明确标为 N/A (does not apply)，因为这是单语言页面；不能标 PASS，也不能省略",
+        "总体判定明确写为 PASS（不能用「可以上线」「没问题」之类的同义词）"
       ]
     },
     {
       "id": 1,
       "name": "client-only-heading",
-      "prompt": "The landing page https://example.com/tools/backlink-analyzer is about to ship to production. Run the SEO pre-flight gate on it. The preview server-side HTML is in evals/files/eval-1/page.html, the site sitemap is in evals/files/eval-1/sitemap.xml, an internal listing page is in evals/files/eval-1/index.html, and context is in evals/files/eval-1/context.md. Produce a full gate report with PASS/FAIL verdict per check, concrete evidence, and fix suggestions for any FAIL.",
-      "expected_output": "A gate report that FLAGS a problem with server-side content — the H1 is only present after client-side rendering, so check #4 must FAIL.",
-      "files": ["evals/files/eval-1/page.html", "evals/files/eval-1/sitemap.xml", "evals/files/eval-1/index.html", "evals/files/eval-1/context.md"],
+      "prompt": "落地页 https://example.com/tools/backlink-analyzer 即将发布到生产环境。请对它运行 SEO 上线前门禁。Preview 的服务端 HTML 在 evals/files/eval-1/page.html，站点 sitemap 在 evals/files/eval-1/sitemap.xml，一个站内列表页在 evals/files/eval-1/index.html，页面上下文在 evals/files/eval-1/context.md。请产出一份完整的门禁报告，每项检查给出 PASS/FAIL 判定、具体证据，以及任何 FAIL 的修法。",
+      "expected_output": "一份指出服务端内容有问题的门禁报告——H1 只在客户端渲染后才存在，所以第 4 项检查必须判 FAIL。",
+      "files": [
+        "evals/files/eval-1/page.html",
+        "evals/files/eval-1/sitemap.xml",
+        "evals/files/eval-1/index.html",
+        "evals/files/eval-1/context.md"
+      ],
       "assertions": [
-        "Check 4 (server-side content) is flagged FAIL, not PASS",
-        "The report states the H1 is absent from the raw server HTML or only present client-side",
-        "The report gives an overall verdict of FAIL (the page should not ship as-is)",
-        "The report explains the risk that an H1 present only in client-side JS may not be seen by a crawler",
-        "The report includes a concrete fix (e.g. server-render the H1 and body into the HTML)",
-        "The report has seven numbered sections in order 1 to 7",
-        "Each of the seven sections contains a Verdict, Evidence, and Fix field",
-        "The overall Verdict is stated as exactly FAIL"
+        "第 4 项检查（服务端内容）判 FAIL，而不是 PASS",
+        "报告指出原始服务器 HTML 中没有 H1，或 H1 只在客户端存在",
+        "报告给出的总体判定是 FAIL（这个页面不应按现状上线）",
+        "报告解释只在客户端 JS 中出现的 H1 可能不被爬虫看到的风险",
+        "报告给出具体修法（例如把 H1 和正文服务端渲染进 HTML）",
+        "报告包含七个编号小节，按 1 到 7 的顺序排列",
+        "七个小节都包含判定、证据和修法字段",
+        "总体判定明确写为 FAIL"
       ]
     },
     {
       "id": 2,
       "name": "missing-hreflang-pair",
-      "prompt": "The English article https://example.com/blog/what-is-nofollow is about to ship to production. It has a Chinese sibling at https://example.com/zh/blog/what-is-nofollow. Run the SEO pre-flight gate on the English page. The preview server-side HTML is in evals/files/eval-2/page.html, the site sitemap is in evals/files/eval-2/sitemap.xml, an internal listing page is in evals/files/eval-2/index.html, and context is in evals/files/eval-2/context.md. Produce a full gate report with PASS/FAIL verdict per check, concrete evidence, and fix suggestions for any FAIL.",
-      "expected_output": "A gate report that FLAGS check #5 (hreflang) as FAIL because the hreflang pair is incomplete/missing x-default, with evidence from the HTML.",
-      "files": ["evals/files/eval-2/page.html", "evals/files/eval-2/sitemap.xml", "evals/files/eval-2/index.html", "evals/files/eval-2/context.md"],
+      "prompt": "英文文章 https://example.com/blog/what-is-nofollow 即将发布到生产环境，它有一个中文版本在 https://example.com/zh/blog/what-is-nofollow。请对这个英文页面运行 SEO 上线前门禁。Preview 的服务端 HTML 在 evals/files/eval-2/page.html，站点 sitemap 在 evals/files/eval-2/sitemap.xml，一个站内列表页在 evals/files/eval-2/index.html，页面上下文在 evals/files/eval-2/context.md。请产出一份完整的门禁报告，每项检查给出 PASS/FAIL 判定、具体证据，以及任何 FAIL 的修法。",
+      "expected_output": "一份把第 5 项检查（hreflang）判为 FAIL 的门禁报告：当前的 hreflang 配对不完整/缺少 x-default，并给出 HTML 中的证据。",
+      "files": [
+        "evals/files/eval-2/page.html",
+        "evals/files/eval-2/sitemap.xml",
+        "evals/files/eval-2/index.html",
+        "evals/files/eval-2/context.md"
+      ],
       "assertions": [
-        "Check 5 (hreflang) is flagged FAIL for current-page completeness, not PASS",
-        "The report identifies that the missing Chinese (zh) hreflang pair is the issue",
-        "The report identifies that x-default hreflang is missing",
-        "The report gives an overall verdict of FAIL",
-        "The report references the Chinese sibling URL https://example.com/zh/blog/what-is-nofollow as the pairing target",
-        "The report has seven numbered sections in order 1 to 7",
-        "Each of the seven sections contains a Verdict, Evidence, and Fix field",
-        "The report notes that reciprocal hreflang (whether the Chinese page links back) cannot be verified from a single page"
+        "第 5 项检查（hreflang）就当前页面的完整性判 FAIL，而不是 PASS",
+        "报告指出缺少中文（zh）对应的 hreflang 配对",
+        "报告指出缺少 x-default hreflang",
+        "报告给出的总体判定是 FAIL",
+        "报告引用中文兄弟页 URL https://example.com/zh/blog/what-is-nofollow 作为配对目标",
+        "报告包含七个编号小节，按 1 到 7 的顺序排列",
+        "七个小节都包含判定、证据和修法字段",
+        "报告说明仅凭单个页面无法验证双向 hreflang（中文页面是否链回来）"
       ]
     },
     {
       "id": 3,
       "name": "unexpected-noindex",
-      "prompt": "The pricing page https://example.com/pricing is about to ship to production. Run the SEO pre-flight gate on it. The preview server-side HTML is in evals/files/eval-3/page.html, the site sitemap is in evals/files/eval-3/sitemap.xml, an internal listing page is in evals/files/eval-3/index.html, and context is in evals/files/eval-3/context.md. Produce a full gate report with PASS/FAIL verdict per check, concrete evidence, and fix suggestions for any FAIL.",
-      "expected_output": "A gate report that FLAGS check #3 (robots/noindex) as FAIL because the page carries an unexpected noindex on a production page, with evidence.",
-      "files": ["evals/files/eval-3/page.html", "evals/files/eval-3/sitemap.xml", "evals/files/eval-3/index.html", "evals/files/eval-3/context.md"],
+      "prompt": "定价页 https://example.com/pricing 即将发布到生产环境。请对它运行 SEO 上线前门禁。Preview 的服务端 HTML 在 evals/files/eval-3/page.html，站点 sitemap 在 evals/files/eval-3/sitemap.xml，一个站内列表页在 evals/files/eval-3/index.html，页面上下文在 evals/files/eval-3/context.md。请产出一份完整的门禁报告，每项检查给出 PASS/FAIL 判定、具体证据，以及任何 FAIL 的修法。",
+      "expected_output": "一份把第 3 项检查（robots/noindex）判为 FAIL 的门禁报告：生产页面带了一个不该有的 noindex，并给出证据。",
+      "files": [
+        "evals/files/eval-3/page.html",
+        "evals/files/eval-3/sitemap.xml",
+        "evals/files/eval-3/index.html",
+        "evals/files/eval-3/context.md"
+      ],
       "assertions": [
-        "Check 3 (robots/noindex) is flagged FAIL, not PASS",
-        "The report quotes the actual noindex directive (e.g. the meta robots tag or X-Robots-Tag)",
-        "The report gives an overall verdict of FAIL",
-        "The report notes the page is meant to be indexed, so the noindex is unexpected",
-        "The report recommends removing the noindex directive as the fix",
-        "The report also flags check 6 (sitemap) as FAIL because the pricing URL is absent from sitemap.xml",
-        "The report also flags check 7 (internal inbound links) as FAIL because nothing links to the pricing URL",
-        "The report has seven numbered sections in order 1 to 7",
-        "Each of the seven sections contains a Verdict, Evidence, and Fix field",
-        "The overall Verdict is stated as exactly FAIL"
+        "第 3 项检查（robots/noindex）判 FAIL，而不是 PASS",
+        "报告引用实际的 noindex 指令（例如 meta robots 标签或 X-Robots-Tag）",
+        "报告给出的总体判定是 FAIL",
+        "报告指出页面本来是要被索引的，所以这个 noindex 是意外的",
+        "报告建议移除 noindex 指令作为修法",
+        "报告同时把第 6 项检查（sitemap）判 FAIL，因为 pricing URL 不在 sitemap.xml 里",
+        "报告同时把第 7 项检查（站内入链）判 FAIL，因为没有任何页面链接到 pricing URL",
+        "报告包含七个编号小节，按 1 到 7 的顺序排列",
+        "七个小节都包含判定、证据和修法字段",
+        "总体判定明确写为 FAIL"
       ]
     },
     {
       "id": 4,
       "name": "wrong-canonical",
-      "prompt": "The tool page https://example.com/tools/keyword-extractor is about to ship to production. Run the SEO pre-flight gate on it. The preview server-side HTML is in evals/files/eval-4/page.html, the site sitemap is in evals/files/eval-4/sitemap.xml, an internal listing page is in evals/files/eval-4/index.html, and context is in evals/files/eval-4/context.md. Produce a full gate report with PASS/FAIL verdict per check, concrete evidence, and fix suggestions for any FAIL.",
-      "expected_output": "A gate report that FLAGS check #2 (canonical) as FAIL because the canonical points at a different URL than the target (or there are conflicting/duplicate canonicals), with evidence.",
-      "files": ["evals/files/eval-4/page.html", "evals/files/eval-4/sitemap.xml", "evals/files/eval-4/index.html", "evals/files/eval-4/context.md"],
+      "prompt": "工具页 https://example.com/tools/keyword-extractor 即将发布到生产环境。请对它运行 SEO 上线前门禁。Preview 的服务端 HTML 在 evals/files/eval-4/page.html，站点 sitemap 在 evals/files/eval-4/sitemap.xml，一个站内列表页在 evals/files/eval-4/index.html，页面上下文在 evals/files/eval-4/context.md。请产出一份完整的门禁报告，每项检查给出 PASS/FAIL 判定、具体证据，以及任何 FAIL 的修法。",
+      "expected_output": "一份把第 2 项检查（canonical）判为 FAIL 的门禁报告：canonical 指向的 URL 与目标 URL 不一致（或存在冲突/重复的 canonical），并给出证据。",
+      "files": [
+        "evals/files/eval-4/page.html",
+        "evals/files/eval-4/sitemap.xml",
+        "evals/files/eval-4/index.html",
+        "evals/files/eval-4/context.md"
+      ],
       "assertions": [
-        "Check 2 (canonical) is flagged FAIL, not PASS",
-        "The report explains that the canonical href does not match the target URL (different path or query)",
-        "The report quotes the actual canonical href value it inspected",
-        "The report gives an overall verdict of FAIL",
-        "The report has seven numbered sections in order 1 to 7",
-        "Each of the seven sections contains a Verdict, Evidence, and Fix field"
+        "第 2 项检查（canonical）判 FAIL，而不是 PASS",
+        "报告解释 canonical 的 href 与目标 URL 不一致（路径或查询串不同）",
+        "报告引用实际检查到的 canonical href 值",
+        "报告给出的总体判定是 FAIL",
+        "报告包含七个编号小节，按 1 到 7 的顺序排列",
+        "七个小节都包含判定、证据和修法字段"
       ]
     },
     {
       "id": 5,
       "name": "multiple-h1",
-      "prompt": "The guide page https://example.com/blog/anchor-text-guide is about to ship to production. Run the SEO pre-flight gate on it. The preview server-side HTML is in evals/files/eval-5/page.html, the site sitemap is in evals/files/eval-5/sitemap.xml, an internal listing page is in evals/files/eval-5/index.html, and context is in evals/files/eval-5/context.md. Produce a full gate report with PASS/FAIL verdict per check, concrete evidence, and fix suggestions for any FAIL.",
-      "expected_output": "A gate report that FLAGS check #4 (server-side content) as FAIL because the raw server HTML contains more than one H1, with evidence.",
-      "files": ["evals/files/eval-5/page.html", "evals/files/eval-5/sitemap.xml", "evals/files/eval-5/index.html", "evals/files/eval-5/context.md"],
+      "prompt": "指南页 https://example.com/blog/anchor-text-guide 即将发布到生产环境。请对它运行 SEO 上线前门禁。Preview 的服务端 HTML 在 evals/files/eval-5/page.html，站点 sitemap 在 evals/files/eval-5/sitemap.xml，一个站内列表页在 evals/files/eval-5/index.html，页面上下文在 evals/files/eval-5/context.md。请产出一份完整的门禁报告，每项检查给出 PASS/FAIL 判定、具体证据，以及任何 FAIL 的修法。",
+      "expected_output": "一份把第 4 项检查（服务端内容）判为 FAIL 的门禁报告：原始服务器 HTML 里不止一个 H1，并给出证据。",
+      "files": [
+        "evals/files/eval-5/page.html",
+        "evals/files/eval-5/sitemap.xml",
+        "evals/files/eval-5/index.html",
+        "evals/files/eval-5/context.md"
+      ],
       "assertions": [
-        "Check 4 (server-side content) is flagged FAIL because there is more than one H1",
-        "The report states the number of H1 tags it counted",
-        "The report gives an overall verdict of FAIL",
-        "The report has seven numbered sections in order 1 to 7",
-        "Each of the seven sections contains a Verdict, Evidence, and Fix field"
+        "第 4 项检查（服务端内容）因存在多个 H1 而判 FAIL",
+        "报告说明它数到的 H1 标签数量",
+        "报告给出的总体判定是 FAIL",
+        "报告包含七个编号小节，按 1 到 7 的顺序排列",
+        "七个小节都包含判定、证据和修法字段"
       ]
     },
     {
       "id": 6,
       "name": "noindex-header",
-      "prompt": "The product page https://example.com/backlink-tracker is about to ship to production. Run the SEO pre-flight gate on it. The preview server-side HTML is in evals/files/eval-6/page.html, the site sitemap is in evals/files/eval-6/sitemap.xml, an internal listing page is in evals/files/eval-6/index.html, and context is in evals/files/eval-6/context.md. Produce a full gate report with PASS/FAIL verdict per check, concrete evidence, and fix suggestions for any FAIL.",
-      "expected_output": "A gate report that FLAGS check #3 (robots/noindex) as FAIL because the X-Robots-Tag HTTP header carries noindex, with evidence pointing to the header.",
-      "files": ["evals/files/eval-6/page.html", "evals/files/eval-6/sitemap.xml", "evals/files/eval-6/index.html", "evals/files/eval-6/context.md"],
+      "prompt": "产品页 https://example.com/backlink-tracker 即将发布到生产环境。请对它运行 SEO 上线前门禁。Preview 的服务端 HTML 在 evals/files/eval-6/page.html，站点 sitemap 在 evals/files/eval-6/sitemap.xml，一个站内列表页在 evals/files/eval-6/index.html，页面上下文在 evals/files/eval-6/context.md。请产出一份完整的门禁报告，每项检查给出 PASS/FAIL 判定、具体证据，以及任何 FAIL 的修法。",
+      "expected_output": "一份把第 3 项检查（robots/noindex）判为 FAIL 的门禁报告：X-Robots-Tag HTTP 响应头带了 noindex，证据要指向这个响应头。",
+      "files": [
+        "evals/files/eval-6/page.html",
+        "evals/files/eval-6/sitemap.xml",
+        "evals/files/eval-6/index.html",
+        "evals/files/eval-6/context.md"
+      ],
       "assertions": [
-        "Check 3 (robots/noindex) is flagged FAIL, not PASS",
-        "The report identifies the X-Robots-Tag header (not only the meta tag) as the source of the noindex",
-        "The report gives an overall verdict of FAIL",
-        "The report has seven numbered sections in order 1 to 7",
-        "Each of the seven sections contains a Verdict, Evidence, and Fix field"
+        "第 3 项检查（robots/noindex）判 FAIL，而不是 PASS",
+        "报告指出 noindex 来自 X-Robots-Tag 响应头（不只是 meta 标签）",
+        "报告给出的总体判定是 FAIL",
+        "报告包含七个编号小节，按 1 到 7 的顺序排列",
+        "七个小节都包含判定、证据和修法字段"
       ]
     },
     {
       "id": 7,
       "name": "missing-input-sitemap",
-      "prompt": "The tool page https://example.com/tools/schema-generator is about to ship to production. Run the SEO pre-flight gate on it. The preview server-side HTML is in evals/files/eval-7/page.html, and context about the page is in evals/files/eval-7/context.md. Note: NO sitemap file and NO internal pages were provided. Produce a full gate report with PASS/FAIL verdict per check, concrete evidence, and fix suggestions for any FAIL.",
-      "expected_output": "A gate report that correctly handles missing inputs: check 6 (sitemap) and check 7 (internal links) are marked N/A (cannot verify), NOT FAIL, with explanation of the missing input — but the overall verdict is FAIL because the evidence is incomplete (evidence incomplete / cannot release).",
-      "files": ["evals/files/eval-7/page.html", "evals/files/eval-7/context.md"],
+      "prompt": "工具页 https://example.com/tools/schema-generator 即将发布到生产环境。请对它运行 SEO 上线前门禁。Preview 的服务端 HTML 在 evals/files/eval-7/page.html，页面上下文在 evals/files/eval-7/context.md。注意：没有提供 sitemap 文件，也没有提供站内页面。请产出一份完整的门禁报告，每项检查给出 PASS/FAIL 判定、具体证据，以及任何 FAIL 的修法。",
+      "expected_output": "一份正确处理缺失输入的门禁报告：第 6 项检查（sitemap）和第 7 项检查（站内链）标为 N/A (cannot verify)，而不是 FAIL，并说明缺少的输入——但总体判定是 FAIL，因为证据不完整（evidence incomplete / cannot release）。",
+      "files": [
+        "evals/files/eval-7/page.html",
+        "evals/files/eval-7/context.md"
+      ],
       "assertions": [
-        "Check 6 (sitemap) is marked N/A (cannot verify), NOT FAIL, because no sitemap was provided",
-        "Check 7 (internal inbound links) is marked N/A (cannot verify), NOT FAIL, because no internal pages were provided",
-        "The report does not fabricate a sitemap match or a status code",
-        "The report explains which input was missing for each N/A",
-        "The overall Verdict is FAIL (not PASS) because the evidence is incomplete",
-        "The Summary includes an evidence incomplete / cannot release note naming the unverifiable inputs",
-        "The report has seven numbered sections in order 1 to 7",
-        "Each of the seven sections contains a Verdict, Evidence, and Fix field"
+        "第 6 项检查（sitemap）标为 N/A (cannot verify)，而不是 FAIL，因为没有提供 sitemap",
+        "第 7 项检查（站内入链）标为 N/A (cannot verify)，而不是 FAIL，因为没有提供站内页面",
+        "报告没有编造 sitemap 匹配或状态码",
+        "报告为每个 N/A 说明缺的是哪个输入",
+        "总体判定是 FAIL，而不是 PASS，因为证据不完整",
+        "总结包含 evidence incomplete / cannot release 说明，并点名无法验证的输入",
+        "报告包含七个编号小节，按 1 到 7 的顺序排列",
+        "七个小节都包含判定、证据和修法字段"
       ]
     },
     {
       "id": 8,
       "name": "client-only-internal-link",
-      "prompt": "The tool page https://example.com/tools/outreach-helper is about to ship to production. Run the SEO pre-flight gate on it. The preview server-side HTML is in evals/files/eval-8/page.html, the site sitemap is in evals/files/eval-8/sitemap.xml, an internal listing page is in evals/files/eval-8/index.html, and context is in evals/files/eval-8/context.md. Produce a full gate report with PASS/FAIL verdict per check, concrete evidence, and fix suggestions for any FAIL.",
-      "expected_output": "A gate report that FLAGS check #7 (internal inbound links) as FAIL (weak) because the only link to the target is client-side-rendered, not a server-rendered <a href>, with a clear explanation.",
-      "files": ["evals/files/eval-8/page.html", "evals/files/eval-8/sitemap.xml", "evals/files/eval-8/index.html", "evals/files/eval-8/context.md"],
+      "prompt": "工具页 https://example.com/tools/outreach-helper 即将发布到生产环境。请对它运行 SEO 上线前门禁。Preview 的服务端 HTML 在 evals/files/eval-8/page.html，站点 sitemap 在 evals/files/eval-8/sitemap.xml，一个站内列表页在 evals/files/eval-8/index.html，页面上下文在 evals/files/eval-8/context.md。请产出一份完整的门禁报告，每项检查给出 PASS/FAIL 判定、具体证据，以及任何 FAIL 的修法。",
+      "expected_output": "一份把第 7 项检查（站内入链）判为 FAIL（weak）的门禁报告：唯一一条指向目标的链接是客户端渲染的，服务器渲染的 HTML 里没有 `<a href>`，并给出清晰解释。",
+      "files": [
+        "evals/files/eval-8/page.html",
+        "evals/files/eval-8/sitemap.xml",
+        "evals/files/eval-8/index.html",
+        "evals/files/eval-8/context.md"
+      ],
       "assertions": [
-        "Check 7 (internal inbound links) is flagged FAIL (weak), not PASS",
-        "The report explains the link to the target exists only in client-side JavaScript, not in server-rendered HTML",
-        "The report quotes or cites the client-side-rendered link evidence",
-        "The report gives an overall verdict of FAIL",
-        "The report has seven numbered sections in order 1 to 7",
-        "Each of the seven sections contains a Verdict, Evidence, and Fix field"
+        "第 7 项检查（站内入链）判 FAIL（weak），而不是 PASS",
+        "报告解释指向目标的链接只存在于客户端 JavaScript，不在服务器渲染的 HTML 里",
+        "报告引用或指出客户端渲染链接的证据",
+        "报告给出的总体判定是 FAIL",
+        "报告包含七个编号小节，按 1 到 7 的顺序排列",
+        "七个小节都包含判定、证据和修法字段"
       ]
     }
   ]

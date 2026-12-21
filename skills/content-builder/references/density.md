@@ -49,11 +49,11 @@ occurrences = total_words x target_density / keyword_length
 ## 运行脚本
 
 ```bash
-# budget before writing
+# 写之前算预算
 node scripts/density.mjs --keyword "PDF to Word" --words 1000
 node scripts/density.mjs --keyword "horario de clases" --lang es --words 1000
 
-# acceptance after drafting (slices, HTML or markdown or plain text)
+# 成稿后验收（切片，HTML/Markdown/纯文本均可）
 node scripts/density.mjs --keyword "horario de clases" --lang es \
   --text "page=dist/es/templates/example-page.html"
 node scripts/density.mjs --keyword "horario de clases" --lang es \

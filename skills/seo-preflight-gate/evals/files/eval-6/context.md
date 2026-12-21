@@ -1,19 +1,15 @@
-# Context: eval-6 (noindex-header)
+# 上下文：eval-6（noindex-header）
 
-**Target production URL:** https://example.com/backlink-tracker
+**目标生产 URL：** https://example.com/backlink-tracker
 
-This is a single-language (English) product page meant to be indexed. hreflang
-does not apply.
+这是一个单语言（英文）产品页，本应被索引。hreflang 不适用。
 
-**Important:** the production response sends the HTTP header:
+**重要：** 生产响应发送了 HTTP 响应头：
 
 ```
 X-Robots-Tag: noindex
 ```
 
-The `<meta name="robots">` in page.html is `index, follow` (clean), but the
-`X-Robots-Tag` HTTP header carries `noindex`. This is the source of the problem —
-an HTTP header blocks indexing even when the meta tag is clean.
+page.html 里的 `<meta name="robots">` 是 `index, follow`（干净），但 `X-Robots-Tag` HTTP 响应头带了 `noindex`。问题就出在这里——即使 meta 标签干净，HTTP 响应头也会阻止索引。
 
-**Sitemap:** includes the target URL. The homepage links to it via a regular
-`<a href>`.
+**Sitemap：** 包含目标 URL。首页用常规 `<a href>` 链接到它。
