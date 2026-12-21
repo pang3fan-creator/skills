@@ -1,10 +1,10 @@
 ---
 name: eli5
-description: Explain a topic in the simplest terms, as if to a five-year-old. Use when the user asks for a dead-simple explanation, says "explain it like I'm 5" or "in plain words", or types /eli5 <topic>.
+description: 把话题讲给五岁小孩听：用最简单的话解释它是怎么工作的。用户打 /eli5，或说「用最简单的话解释」「讲给小孩听」时使用。
 ---
 
 # eli5
 
-Explain a topic like I'm a 5 year old. Use when the user types /eli5 <topic> or asks for a dead-simple explainer of how something works.
+把话题讲给五岁小孩听：用最直白的话解释它是怎么工作的。
 
-Topic: $ARGUMENTS
+话题：$ARGUMENTS

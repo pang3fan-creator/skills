@@ -1,34 +1,34 @@
-# The outline
+# 大纲
 
-The outline is the deliverable the user approves before any body copy exists. It has to be readable on its own: evidence, plan, budget, acceptance, open questions.
+大纲是在正文动笔前交给用户确认的交付物。它得能单独读懂：证据、计划、预算、验收、待定问题。
 
-Start from `assets/outline-template.md`.
+从 `assets/outline-template.md` 开始。
 
-## Sections that must be there
+## 必须有的部分
 
-1. **Header** — target keyword (with its computed length), page type, URL/slug, language, reader, what "done" looks like.
-2. **SERP evidence** — captured from `references/serp-research.md`: how and when, the top results and their types, features present, the intent conclusion.
-   Keep the evidence **in the same file** as the plan. Reviewers need to check the plan against the evidence without jumping between documents.
-3. **Competitive gap** — specifically, what this page offers that the ranking pages do not. If there is no gap, the page should not exist; say so.
-4. **Structure table** — one row per section: id, heading (written out **in the target language**, not summarized), what it covers, word budget, keyword hits. The budgets must add up to the target word count, and the hits must add up to the keyword budget.
-5. **Title family** — H1, meta title, meta description, each with its length and a note on which one carries the keyword.
-6. **Keyword plan** — the total hit count from the formula, and where each hit lands (H1, which headings, body, FAQ, HowTo). State the slices you will measure.
-7. **Links** — outbound links with their anchor text and target, plus where the page's own inlinks will come from.
-8. **FAQ / HowTo** — when the page type calls for them; write the questions out.
-9. **Structured data** — what the page will emit.
-10. **Acceptance criteria** — split into **machine-checkable** (numbers, containment checks, link targets, build/test commands) and **human judgement** (does it read naturally, is the claim verifiable). Do not blur the two.
-11. **Implementation checklist** — every file to touch and every registry to update, read from the project profile.
-12. **Open questions** — each one phrased so it can be answered with a decision.
+1. **头部**——目标关键词（带计算出的长度）、页面类型、URL/slug、语言、读者、「完成」长什么样。
+2. **SERP 证据**——按 `references/serp-research.md` 抓取：怎么抓的、什么时候抓的、靠前的结果及其类型、出现了哪些特性、意图结论。
+   证据要和计划**放在同一个文件里**。审阅的人得能对着证据核对计划，不用在两个文档之间来回跳。
+3. **竞争空白**——具体说，这个页面提供了哪些排在前面的页面没有的东西。如果没有空白，这个页面就不该存在；直接说出来。
+4. **结构表**——每节一行：id、标题（**用目标语言完整写出**，不要概括）、覆盖内容、字数预算、关键词命中。各节字数必须加起来等于目标字数，命中数必须加起来等于关键词预算。
+5. **标题家族**——H1、meta title、meta description，各带长度，并注明哪一个承载关键词。
+6. **关键词计划**——公式算出的总命中数，以及每次命中落在哪里（H1、哪些小标题、正文、FAQ、HowTo）。写明你要测量哪些切片。
+7. **链接**——出链及其锚文本和目标，以及这个页面自己的入链将从哪里来。
+8. **FAQ / HowTo**——页面类型需要时再写；问题要写出来。
+9. **结构化数据**——页面会输出什么。
+10. **验收标准**——分成**机器可查**（数字、包含检查、链接目标、构建/测试命令）和**人工判断**（读起来自然吗，说法可验证吗）。不要把两者混在一起。
+11. **实施清单**——要动的每个文件、要更新的每个登记表，从项目档案里读。
+12. **待定问题**——每个问题都写成能用一个决定来回答的形式。
 
-## Rules that keep outlines honest
+## 让大纲不跑偏的规则
 
-- **Write headings in the page's language.** A Chinese or English placeholder that will be "translated later" is how translation-flavored content is born.
-- **Every section earns its place.** If you cannot say what a section does for this reader, cut it. Filler sections are the most common reason a page reads like it was written to hit a length.
-- **Budget the keyword before writing**, not after. If the plan says 9 hits across 1,000 words, the draft has a target instead of a guess.
-- **Do not resolve open questions silently.** An unanswered question becomes a defect that is expensive to fix after the copy exists.
-- **Say what you would need to change** in the plan if an assumption breaks (e.g. "if the site's existing pages run 900–1,100 words, this budget is at the bottom of that range").
-- **Reuse the site's own formats.** If existing pages use a fixed section shape, mirror it: consistency helps readers and makes the acceptance checks reusable.
+- **小标题用页面的语言写。** 先写个中文或英文占位符、回头再「翻译」——翻译腔的内容就是这么来的。
+- **每一节都得有存在的理由。** 说不出某一节对这位读者有什么用，就删掉。注水章节是页面「为了凑字数」感的最大来源。
+- **先定关键词预算，再动笔**，不是写完再算。计划里写 1,000 字打 9 次，初稿就有目标而不是靠猜。
+- **不要闷声解决待定问题。** 没答案的问题会变成缺陷，等正文写完再改代价很大。
+- **说明假设被推翻时计划要怎么改**（例如「如果站内现有页面是 900–1,100 字，这个预算就在区间下限」）。
+- **沿用站点自己的格式。** 现有页面有固定的分节形态就照着来：一致性能帮到读者，也让验收检查可以复用。
 
-## Handling a conflict with existing pages
+## 处理与现有页面的冲突
 
-If the keyword is already claimed, or the new page would overlap a neighbouring page (two pages on adjacent topics), write the boundary explicitly in the outline: *this page owns X, that page owns Y, and the internal links between them use different anchor text*. Adjacent pages that describe the same thing confuse search engines and readers; a stated boundary is how you avoid it.
+如果关键词已被占用，或者新页面会和邻近页面重叠（两个页面讲相邻的话题），就在大纲里明确写出边界：*这个页面负责 X，那个页面负责 Y，两者之间的内链使用不同的锚文本*。相邻页面讲同一件事会让搜索引擎和读者都困惑；把边界写清楚就能避免。

@@ -1,29 +1,29 @@
-# Titles: H1, meta title, meta description
+# 标题：H1、meta title、meta description
 
-Three different jobs. Treating them as three copies of one sentence wastes the two most valuable surfaces on the page.
+三件不同的活儿。把它们当成同一句话的三份复制，页面最值钱的两个位置就白费了。
 
-| Element | Job | Written for |
+| 元素 | 职责 | 写给谁 |
 |---|---|---|
-| **H1** | Says what this page is | The reader already on the page — and often the site's own navigation, cards and menus, which frequently reuse the same field |
-| **Meta title** | The pitch in a list of competing results | Someone deciding whether to click |
-| **Meta description** | The reason to click, in one breath | Someone skimming results, and increasingly an AI summarizing your page |
+| **H1** | 说明这个页面是什么 | 已经在这个页面上的读者——而且常常也是站点自己的导航、卡片和菜单，它们经常复用同一个字段 |
+| **Meta title** | 一列竞争结果里的推销语 | 正在决定点不点的人 |
+| **Meta description** | 一口气说清为什么要点 | 快速扫结果的人，以及越来越多在总结你页面的 AI |
 
-## The trap worth knowing
+## 值得知道的坑
 
-On many sites the H1 field is **not only** the on-page heading: navigation menus and content cards read the same value. A long "keyword-rich" H1 makes every menu item long too. A common, workable convention is **short H1 + enriched meta title** — the H1 states the thing, the meta title adds the qualifier. Check the project profile; if the site already does this, follow it.
+很多站点里，H1 字段**不只**是页面上的标题：导航菜单和内容卡片读的是同一个值。一个又长又「堆关键词」的 H1，会让每条菜单项也跟着变长。一个常见又可行的约定是**短 H1 + 加料 meta title**——H1 说清是什么，meta title 补上限定词。查项目档案；站里已经这么做了就照做。
 
-## Practical rules
+## 实操规则
 
-- **Decide which element carries the keyword.** H1 and meta title both need to be about the keyword, but they should not be the same string. Vary the qualifier (`template`, `free`, `online`, `editable`), not the keyword.
-- **Lengths come from the site, not from theory.** Measure the existing pages of the same type (including any brand suffix the template appends) and stay inside that range. The usual killers are a title that gets truncated with the brand appended, or a description cut mid-sentence.
-- **The description is not a summary.** A summary wastes the slot. Give the reader the outcome and the qualifier that makes it safe to click: what they get, what it costs, what is required.
-- **Match the reader's words.** Use the phrasing people actually search (`how to make a work schedule`), not internal vocabulary ("schedule authoring flow").
-- **No unverifiable claims** in these three fields — no ratings, no user counts, no superlatives that cannot be checked. This is where they are most tempting and most damaging.
-- **Front-load what distinguishes you.** The first few words are what survives truncation.
+- **定下哪个元素承载关键词。** H1 和 meta title 都要围绕关键词，但不该是同一个字符串。变化的是限定词（`template`、`free`、`online`、`editable`），不是关键词。
+- **长度看站点，不看理论。** 量一量同类型的现有页面（包括模板自动追加的品牌后缀），待在那个范围内。常见的死法是标题加上品牌后被截断，或者描述在句子中间被切掉。
+- **描述不是摘要。** 摘要浪费了这个位置。给读者结果和那个让他放心点的限定词：能得到什么、花不花钱、需要什么。
+- **用读者的说法。** 用人真正会搜的措辞（`how to make a work schedule`），不用内部黑话（"schedule authoring flow"）。
+- 这三个字段里**不要有无法验证的说法**——不写评分、用户数，不写无法核实的最高级。这里最容易手痒，也最伤。
+- **把最能区分你的信息放前面。** 被截断后活下来的就是开头几个词。
 
-## Checks before shipping
+## 上线前检查
 
-- Does any other page on the site already use this exact title or claim this keyword?
-- Is the keyword present in the H1 **and** in the meta title — using the exact phrase, not a synonym, at least once?
-- Is the brand suffix, if any, included in the length check?
-- Read the three together: do they describe the same page, from three usefully different angles?
+- 站内有没有别的页面已经用了完全相同的标题，或者占了这个关键词？
+- 关键词是否在 H1 **和** meta title 里都出现——至少一次用精确短语，不是同义词？
+- 如果有品牌后缀，算长度时算进去了吗？
+- 三个一起读：它们说的是同一个页面吗，角度是不是三个都有用的不同角度？

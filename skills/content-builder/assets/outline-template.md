@@ -1,113 +1,113 @@
-# New page outline: `<slug or URL>`
+# 新页面大纲：`<slug 或 URL>`
 
-> Status: draft / awaiting approval / approved
-> Target keyword: `<keyword>` — length `<c>` (function words at 0.5)
-> Page type: template page / article / comparison / landing / legal
-> Language: `<locale>` · URL: `<path>`
-> Created: `<date>`
+> 状态：草稿 / 等待确认 / 已确认
+> 目标关键词：`<keyword>` — 长度 `<c>`（虚词记 0.5）
+> 页面类型：模板页 / 文章 / 对比 / 落地页 / 法律页
+> 语言：`<locale>` · URL：`<path>`
+> 创建：`<date>`
 
-## 1. Positioning
+## 1. 定位
 
-| Item | Value |
+| 项目 | 值 |
 |---|---|
-| Reader | who specifically, and what they are trying to do |
-| Search intent | one sentence, from the SERP evidence below |
-| What the page gives them | the artifact or answer, not the topic |
-| Done looks like | the success criterion (usually: shipped, indexed, and later ranked) |
+| 读者 | 具体是谁，想做什么 |
+| 搜索意图 | 一句话，来自下面的 SERP 证据 |
+| 页面给他们什么 | 成品或答案，不是话题 |
+| 「完成」长什么样 | 成功标准（通常是：已上线、已收录，之后排名） |
 
-## 2. SERP evidence
+## 2. SERP 证据
 
-Captured `<date>` with `<engine/browser>`, query `<query>`, params `<hl/gl>`. Note personalization/region bias.
+抓取于 `<date>`，用 `<engine/browser>`，查询 `<query>`，参数 `<hl/gl>`。注明个性化/地区偏差。
 
-| # | Site | URL | Page type | How it satisfies the intent | Notes (structure, schema, length, freshness) |
+| # | 站点 | URL | 页面类型 | 如何满足意图 | 备注（结构、schema、长度、时效性） |
 |---|---|---|---|---|---|
 | 1 | | | | | |
 
-SERP features: AI overview / PAA / images / video / shopping / local / none.
-SERP question list (from PAA or on-page FAQs of winners): `<questions>`
+SERP 特性：AI 概览 / PAA / 图片 / 视频 / 购物 / 本地 / 无。
+SERP 问题清单（来自 PAA 或排在前面的页面的页面内 FAQ）：`<questions>`
 
-**Intent conclusion:** `<what the searcher wants to do> → therefore the page type is …`
+**意图结论：** `<搜索者想做什么> → 因此页面类型是 …`
 
-## 3. Competitive gap
+## 3. 竞争空白
 
-- What the ranking pages do not give:
-- What this page gives instead:
-- If there is no gap: `<say so and stop>`
+- 排在前面的页面没给的东西：
+- 这个页面改给什么：
+- 如果没有空白：`<直接说明并停下>`
 
-## 4. Structure
+## 4. 结构
 
-Target body: `<N>` words. Keyword budget: `<y>` hits (from the formula), distributed below.
+目标正文：`<N>` 字。关键词预算：`<y>` 次命中（由公式算出），分配如下。
 
-| # | Section id | Heading (in the page's language) | What it covers | Words | Keyword hits |
+| # | 小节 id | 小标题（用页面的语言） | 覆盖内容 | 字数 | 关键词命中 |
 |---|---|---|---|---|---|
 | 1 | | | | | |
 
-Intro: `<budget>` words · FAQ: `<budget>` · HowTo: `<budget>` (if applicable)
+导语：`<budget>` 字 · FAQ：`<budget>` · HowTo：`<budget>`（如果适用）
 
-## 5. Title family
+## 5. 标题家族
 
-| Element | Draft | Length | Keyword |
+| 元素 | 初稿 | 长度 | 关键词 |
 |---|---|---|---|
-| H1 | | | yes/no |
-| Meta title | | incl. brand suffix | yes/no |
+| H1 | | | 是/否 |
+| Meta title | | 含品牌后缀 | 是/否 |
 | Meta description | | | — |
 
-## 6. Keyword plan
+## 6. 关键词计划
 
-- Formula: `y = x · b / c` = `<words> × <target> ÷ <length>` = **`<y>`** hits
-- Distribution: H1 `<n>` · headings `<n>` (which ones) · body `<n>` · FAQ `<n>` · HowTo `<n>`
-- Slices to measure: body / FAQ+HowTo / whole page
-- Natural variants that will carry the rest of the meaning (not counted): `<list>`
+- 公式：`y = x · b / c` = `<words> × <target> ÷ <length>` = **`<y>`** 次命中
+- 分配：H1 `<n>` · 小标题 `<n>`（哪几个）· 正文 `<n>` · FAQ `<n>` · HowTo `<n>`
+- 要测量的切片：正文 / FAQ+HowTo / 整页
+- 承载其余含义的自然变体（不计入）：`<list>`
 
-## 7. Links
+## 7. 链接
 
-Outbound:
+出链：
 
-| Target | Anchor text | Where |
+| 目标 | 锚文本 | 位置 |
 |---|---|---|
 
-Inlinks (how crawlers reach the page):
+入链（爬虫怎么到达这个页面）：
 
-| Source | Type | Confirmed? |
+| 来源 | 类型 | 已确认？ |
 |---|---|---|
 
 ## 8. FAQ / HowTo
 
-FAQ:
-1. `<question>` — `<answer gist>`
+FAQ：
+1. `<问题>` — `<答案要点>`
 
-HowTo steps:
+HowTo 步骤：
 1.
 
-## 9. Structured data
+## 9. 结构化数据
 
-`<which types this page emits>`
+`<这个页面输出哪些类型>`
 
-## 10. Acceptance criteria
+## 10. 验收标准
 
-Machine-checkable:
+机器可查：
 
-- [ ] body word count within `<range>`
-- [ ] keyword hits `<n>` and density inside the band
-- [ ] keyword present in H1 and in `<n>` headings
-- [ ] no section exceeds `<n>` hits
-- [ ] title / description lengths inside the site's convention
-- [ ] every internal link resolves to the page's own language
-- [ ] the page has at least one crawlable inlink
-- [ ] project acceptance commands pass (`<commands>`)
+- [ ] 正文词数在 `<range>` 内
+- [ ] 关键词命中 `<n>` 次，密度在区间内
+- [ ] 关键词出现在 H1 和 `<n>` 个小标题里
+- [ ] 没有哪一节超过 `<n>` 次命中
+- [ ] 标题/描述长度在站点惯例范围内
+- [ ] 每条内链都指向页面自己的语言
+- [ ] 页面至少有一个可抓取的入链
+- [ ] 项目验收命令通过（`<commands>`）
 
-Human judgement:
+人工判断：
 
-- [ ] reads like a person wrote it (no scaffolding phrases, uneven paragraphs, admits a limit)
-- [ ] every claim verifiable against the site's own facts
-- [ ] a reader can accomplish the task without leaving the page for something obvious
+- [ ] 读起来像人写的（没有搭架子的短语、段落长短不一、承认一处局限）
+- [ ] 每个说法都能用站点自己的事实核实
+- [ ] 读者无需为了显而易见的东西离开页面就能完成这项任务
 
-## 11. Implementation checklist
+## 11. 实施清单
 
-Read from the project profile; list every file and registry to touch:
+从项目档案里读；列出要动的每个文件和登记表：
 
 1.
 
-## 12. Open questions
+## 12. 待定问题
 
-1. `<question this outline cannot answer → the user decides>`
+1. `<这份大纲回答不了的问题 → 由用户决定>`

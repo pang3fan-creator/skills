@@ -1,156 +1,156 @@
 ---
 name: seo-preflight-gate
-description: Pre-publish SEO gate — check a page is indexable before it ships (H1, canonical, noindex, hreflang, sitemap, internal links). Use before publishing, deploying, or promoting from preview to production, or when asked "will Google index this page?" or "check SEO before launch". Not a ranking or content-quality audit.
+description: 发布前 SEO 门禁 —— 上线前检查页面是否可被索引（H1、canonical、noindex、hreflang、sitemap、内链）。在发布、部署或从 Preview 提到 Production 之前使用，或当被问「Google 会不会索引这个页面？」「上线前检查一下 SEO」时使用。不是排名或内容质量审计。
 ---
 
-# SEO Pre-flight Gate
+# SEO 上线前门禁
 
-Before a page ships, run it through the gate. The goal is narrow and specific: **confirm Google can discover, crawl, and understand the page.** This is NOT a ranking audit, not a content quality audit, and not a keyword recommendation. Do not wander into those. The gate answers one question: "will this page enter the index cleanly?" If it won't, say so and say why.
+页面发布之前，先让它过这道门禁。目标明确而收敛：**确认 Google 能发现、抓取并理解这个页面。** 这不是排名审计，不是内容质量审计，也不是关键词建议。不要跑偏到那些事上。门禁只回答一个问题：「这个页面能否干净地进入索引？」如果不能，就说清楚，并说明原因。
 
-A page can build and deploy successfully and still ship with SEO that doesn't survive first contact with a crawler. Title and H1 rendered only on the client, a missing hreflang pair, a stray noindex, a URL not in the sitemap, or a page with no internal links in — each of these silently costs you discovery. The gate catches them before a human ever opens Search Console.
+页面构建、部署都成功，上线后的 SEO 却可能经不起爬虫的第一次访问。Title 和 H1 只在客户端渲染、hreflang 配对缺失、一个不该出现的 noindex、URL 不在 sitemap 里、或者没有任何站内链接指向它 —— 每一项都在悄悄消耗被发现的机会。门禁会在人打开 Search Console 之前把这些抓出来。
 
-## Inputs
+## 输入
 
-At minimum you need:
+至少需要：
 
-- **Environment** — whether you are inspecting the **Preview** (staging/preview) response or the **Production** live response. State this explicitly; preview and production can carry different robots directives (preview often sets `noindex` deliberately — that does not automatically mean production is wrong).
-- **Target production URL** — the canonical URL the page will live at.
-- **Page server-side HTML** — the HTML the server returns, not what the browser renders. If you only have the browser DOM, flag that as a problem in itself: client-rendered-only pages can hide content from Googlebot.
+- **环境** —— 你检查的是 **Preview**（staging/preview）响应还是 **Production** 线上响应。要明确写出来；preview 和 production 可能带不同的 robots 指令（preview 常常故意设置 `noindex` —— 这不自动代表 production 有问题）。
+- **目标 production URL** —— 页面最终所在的 canonical URL。
+- **页面服务端 HTML** —— 服务器返回的 HTML，不是浏览器渲染后的结果。如果你只有浏览器 DOM，这本身就是一个要指出的问题：纯客户端渲染的页面可能对 Googlebot 隐藏内容。
 
-Optionally (to fully verify checks 6 and 7):
+可选（用于完整验证第 6、7 项）：
 
-- **Sitemap content** (`sitemap.xml`) for the site.
-- **Site source** or a set of known internal pages, to confirm internal links.
+- 站点的 **sitemap 内容**（`sitemap.xml`）。
+- **站点源码** 或一组已知的站内页面，用来确认内链。
 
-## Verdicts — read this before running checks
+## 判定 —— 跑检查前先读这段
 
-Every check returns one of three verdicts:
+每项检查返回三种判定之一：
 
-- **PASS** — verified, no problem.
-- **FAIL** — verified problem that blocks indexing/discovery. Requires evidence and a fix.
-- **N/A** — the check does not apply **OR** cannot be verified with the inputs you have. Whenever you use `N/A`, state **which** of the two it is and why:
-  - `N/A (does not apply)` — the check genuinely isn't relevant (e.g. a single-language page has no hreflang to check).
-  - `N/A (cannot verify)` — the check is relevant but the input needed to judge it wasn't provided (e.g. no sitemap file, no internal pages to scan, no HTTP response available).
+- **PASS** —— 已验证，没有问题。
+- **FAIL** —— 已证实的问题，会阻断索引/被发现。必须给出证据和修法。
+- **N/A** —— 检查不适用 **或** 凭现有输入无法验证。每次使用 `N/A`，都要说明是两种情况中的 **哪一种** 以及为什么：
+  - `N/A (does not apply)` —— 检查确实不相关（例如单语言页面没有 hreflang 可查）。
+  - `N/A (cannot verify)` —— 检查相关，但判断它所需的输入没提供（例如没有 sitemap 文件、没有可扫描的站内页面、没有可用的 HTTP 响应）。
 
-**The non-negotiable rule:** you must not treat a missing input as a FAIL. An absent sitemap file is NOT proof the URL is missing from the sitemap. Only judge `FAIL` when you actually observed the problem (the tag, header, or absence is in front of you, or the context explicitly states the thing is missing/faulty). When in doubt, `N/A (cannot verify)` with a one-line reason — never invent evidence. Never fabricate a `curl` result, an HTTP status, or a URL that isn't in the provided inputs.
+**不可动摇的规则：** 不能把缺失的输入当成 FAIL。没有 sitemap 文件，不等于 URL 不在 sitemap 里。只有真正观察到问题时（标签、响应头或不存在的状态就在你眼前，或者上下文明确说明该项缺失/损坏），才判 `FAIL`。有疑问就用 `N/A (cannot verify)` 加一行原因 —— 绝不编造证据。绝不捏造 `curl` 结果、HTTP status，或输入里根本没有的 URL。
 
-**Overall verdict — how it combines:**
+**总体判定 —— 如何合并：**
 
-- The overall **Verdict** is still binary: `PASS` or `FAIL`.
-- **PASS only if** every applicable check is `PASS` AND there is **no** `N/A (cannot verify)` anywhere. A clean pass means the shipping response was fully verified, nothing was left unobserved.
-- If any check is `FAIL`, or any required check is `N/A (cannot verify)`, the overall verdict is **`FAIL`** — and the Summary must say `evidence incomplete / cannot release` and name which inputs were missing.
-- **Never** flip a single item from `N/A (cannot verify)` to `FAIL` just to make the overall verdict consistent. Keep each check honest, and separately report that the evidence is incomplete so the page is not treated as passed. An item you couldn't verify is not a proven SEO defect — it's a verification gap that blocks a clean release.
+- 总体 **判定** 仍然是二元的：`PASS` 或 `FAIL`。
+- **只有** 每个适用的检查都是 `PASS`，且任何地方都 **没有** `N/A (cannot verify)`，总体才是 **PASS**。干净的 PASS 意味着上线响应已被完整验证，没有留下未观察项。
+- 只要有任何一项 `FAIL`，或任何必需检查为 `N/A (cannot verify)`，总体判定就是 **`FAIL`** —— 并且总结必须写 `evidence incomplete / cannot release`，并点名缺失了哪些输入。
+- **绝不** 为了总体判定一致，把单项从 `N/A (cannot verify)` 翻成 `FAIL`。每项检查保持诚实，另外单独报告证据不完整，使页面不被当作已通过。无法验证的项不是已证实的 SEO 缺陷 —— 它是阻止干净发布的验证缺口。
 
-## The gate — check each item
+## 门禁 —— 逐项检查
 
-Run all seven checks. For each, return a verdict, evidence, and fix (or "none needed"). `FAIL` entries are what block shipping.
-
-### 1. HTTP status
-- **Check:** the target URL resolves to a 200 (or a redirect chain that lands on 200). Prefer the status explicitly stated in the provided context. Only run a real `curl -sI -L` if you have network access to the actual URL — do not simulate one. A 404/410/500 means the page doesn't really exist for a crawler.
-- **PASS:** 200 (after following redirects), no unexpected redirect.
-- **FAIL:** non-200, or an unintended redirect.
-- **N/A (cannot verify):** no status or URL provided to inspect, and no network access. Note what was missing.
-
-### 2. Canonical
-- **Check:** exactly one `<link rel="canonical">` pointing to the target URL. Compare URLs leniently: ignore a trailing slash difference, a `#fragment`, and host case. Protocol and host must agree; a different **path or query string** is a mismatch.
-- **PASS:** one self-referencing canonical that matches under the lenient rules.
-- **FAIL:** zero canonicals, more than one, or the href points at a different path/query than the target.
-- **N/A (cannot verify):** no canonical data or no target URL supplied.
-
-### 3. robots / noindex
-- **Check:** the page must not carry an unexpected `noindex`. Inspect the `<meta name="robots">` and any `X-Robots-Tag` HTTP header.
-- **Environment matters:** if you only have Preview HTML and it sets `noindex`, that may be intentional for staging. Report "**blocks publishing — confirm the production response**" rather than assert the production page is wrong. Only judge FAIL if you have confirmed the response that will actually ship carries `noindex`.
-- **PASS:** no `noindex` in the shipping response.
-- **FAIL:** `noindex` present in the confirmed production/preview response that will ship. (`nofollow` alone is not `noindex` — note it but don't fail.)
-- **N/A (cannot verify):** no HTML or header available to inspect.
-
-### 4. Server-side content (the big one)
-- **Check:** the *raw server HTML* must contain exactly one `<title>`, exactly one `<h1>`, and meaningful body text — readable to a crawler without executing JavaScript.
-- **Meaningful body text** means: non-empty text within the main content region that is not only script/style, navigation, or a placeholder. A page whose body is a single `<div id="app"></div>` filled by JS has **no** server-side body.
-- **PASS:** one title, one H1, and real body text in the raw server HTML.
-- **FAIL:** missing title, zero or 2+ `<h1>`s, or the body text is absent from the server response (present only after client-side render).
-- **N/A (cannot verify):** no server HTML supplied.
-
-### 5. hreflang (only if multilingual)
-- **Check:** this page must declare all expected language variants plus `x-default`. Two things here, verified separately:
-  - (a) **Current-page completeness** (verifiable from this page alone): does the `<head>` include every expected language and `x-default`?
-  - (b) **Reciprocity** (each sibling also links back): **cannot be verified from a single page.** If you only have this page's HTML, state `N/A (cannot verify)` for reciprocity — do not claim the pair is correct based on one side.
-- **PASS:** the page declares its full language set + `x-default`.
-- **FAIL:** a multilingual page that explicitly has sibling translations is missing an expected language or `x-default`, pointing at the wrong URLs, or the context states the sibling relationship is broken.
-- **N/A:** single-language site (`does not apply`), or sibling HTML not supplied such that reciprocity cannot be judged (`cannot verify`).
-- **Policy note:** requiring `x-default` is this project's **release policy** for clean language fallback — it is not a hard Google requirement. Google asks each language version to point at its siblings; `x-default` is recommended but optional. If a team decides not to require it, treat a missing `x-default` as a warning rather than a FAIL. This skill keeps it as FAIL by policy.
-
-### 6. Sitemap
-- **Check:** the target URL appears in the site's sitemap (or one of its sitemap indexes). Verify the exact URL, not a variant.
-- **PASS:** exact match found.
-- **FAIL:** you inspected a sitemap and the URL is genuinely absent, or the context explicitly states it is missing.
-- **N/A (cannot verify):** no sitemap content provided. Do not mark FAIL just because you had nothing to look at.
-
-### 7. Internal inbound links
-- **Check:** at least one other page links to the target via a regular, server-rendered `<a href>` (not JS-only navigation). This gives Google a crawl path and confirms the page is part of the site.
-- **PASS:** a real, server-rendered `<a href>` to the target exists on another page of the site.
-- **FAIL:** you have the site/page set and confirm nothing links to the target; or the only links are **client-side-rendered** (JS-only SPA nav) — note this as FAIL (weak) because a crawler may not see it, and say why.
-- **N/A (cannot verify):** no internal pages or site source provided.
-
-## Output — this exact structure
-
-Produce a report with ALL seven sections in order 1→7, every section containing a **Verdict**, **Evidence**, and **Fix** line. Use `N/A (does not apply)` or `N/A (cannot verify)` — never a bare `N/A`. The overall **Verdict** must be either `PASS` or `FAIL`, nothing else.
-
-```
-## SEO Pre-flight Gate: <target URL>
-
-**Environment:** Preview / Production
-
-**Verdict:** PASS | FAIL   (PASS iff every check is PASS and none is N/A (cannot verify); FAIL if any check FAILS or any required check cannot be verified)
+跑完七项检查。每项给出判定、证据和修法（或「无需修复」）。`FAIL` 项就是阻断上线的那些。
 
 ### 1. HTTP status
-- **Verdict:** PASS | FAIL | N/A (does not apply | cannot verify)
-- **Evidence:** <status observed, or what input was missing>
-- **Fix:** <specific fix, or "none needed">
+- **检查：** 目标 URL 解析为 200（或重定向链最终落到 200）。优先使用上下文中明确给出的状态码。只有在能访问真实 URL 的网络时才真正跑 `curl -sI -L` —— 不要模拟。404/410/500 意味着对爬虫来说页面并不存在。
+- **PASS：** 200（跟随重定向后），没有意外重定向。
+- **FAIL：** 非 200，或非预期的重定向。
+- **N/A (cannot verify)：** 没有可检查的状态码或 URL，且没有网络访问。说明缺了什么。
 
 ### 2. canonical
-- **Verdict:** PASS | FAIL | N/A (...)
-- **Evidence:** <the actual <link rel="canonical"> href, or what was missing>
-- **Fix:** <specific fix, or "none needed">
+- **检查：** 恰好一个 `<link rel="canonical">` 指向目标 URL。URL 比较从宽：忽略结尾斜杠差异、`#fragment` 和主机大小写。协议和主机必须一致；**路径或查询串** 不同就是不一致。
+- **PASS：** 一个自引用 canonical，在从宽规则下匹配。
+- **FAIL：** 0 个 canonical、多于一个，或 href 指向与目标不同的路径/查询串。
+- **N/A (cannot verify)：** 没有提供 canonical 数据或目标 URL。
 
 ### 3. robots / noindex
-- **Verdict:** PASS | FAIL | N/A (...)
-- **Evidence:** <the meta robots tag and/or X-Robots-Tag, or what was missing>
-- **Fix:** <specific fix, or "none needed">
+- **检查：** 页面不能带意外的 `noindex`。检查 `<meta name="robots">` 以及任何 `X-Robots-Tag` HTTP 响应头。
+- **环境很重要：** 如果你只有 Preview HTML 且它设置了 `noindex`，那对 staging 来说可能是有意的。报告「**阻断发布 —— 请确认 Production 响应**」，而不是断言 Production 页面有问题。只有确认真正会上线的响应带 `noindex` 时，才判 FAIL。
+- **PASS：** 上线响应中没有 `noindex`。
+- **FAIL：** 确认会上线的 production/preview 响应中存在 `noindex`。（单独的 `nofollow` 不是 `noindex` —— 记下来但不判失败。）
+- **N/A (cannot verify)：** 没有可检查的 HTML 或响应头。
 
-### 4. Server-side content
-- **Verdict:** PASS | FAIL | N/A (...)
-- **Evidence:** <title / <h1> count / whether body text is in the raw HTML>
-- **Fix:** <specific fix, or "none needed">
+### 4. 服务端内容（重点）
+- **检查：** *原始服务器 HTML* 必须包含恰好一个 `<title>`、恰好一个 `<h1>`，以及有意义的正文文本 —— 不执行 JavaScript 也能被爬虫读到。
+- **有意义的正文文本** 指：主内容区域内非空文本，且不只有 script/style、导航或占位符。body 只有一个由 JS 填充的 `<div id="app"></div>` 的页面，**没有** 服务端正文。
+- **PASS：** 原始服务器 HTML 中有一个 title、一个 H1 和真实正文文本。
+- **FAIL：** title 缺失、`<h1>` 为 0 个或 2 个以上，或正文文本不在服务器响应中（只在客户端渲染后出现）。
+- **N/A (cannot verify)：** 没有提供服务器 HTML。
 
-### 5. hreflang
-- **Verdict:** PASS | FAIL | N/A (...)
-- **Evidence:** <the hreflang set present, or note reciprocity is unverifiable>
-- **Fix:** <specific fix, or "none needed">
+### 5. hreflang（仅多语言站点）
+- **检查：** 页面必须声明所有预期的语言版本以及 `x-default`。这里有两件事，分开验证：
+  - (a) **当前页完整性**（仅凭本页即可验证）：`<head>` 是否包含每个预期语言以及 `x-default`？
+  - (b) **互指**（每个兄弟页也链回来）：**单凭一个页面无法验证。** 如果只有本页 HTML，互指一项写 `N/A (cannot verify)` —— 不要根据一方就断言配对正确。
+- **PASS：** 页面声明了完整的语言集合 + `x-default`。
+- **FAIL：** 多语言页面明确有兄弟翻译，却缺少某个预期语言或 `x-default`，或指向错误 URL，或上下文说明兄弟关系已断裂。
+- **N/A (does not apply)：** 单语言站点；**N/A (cannot verify)：** 未提供兄弟页 HTML，无法判断互指。
+- **政策说明：** 要求 `x-default` 是本项目为干净语言回退设定的 **发布政策** —— 它不是 Google 的硬性要求。Google 要求每个语言版本指向其兄弟版本；`x-default` 是推荐但可选的。如果团队决定不强制要求，缺少 `x-default` 应视为警告而非 FAIL。本技能按政策保持为 FAIL。
 
 ### 6. Sitemap
-- **Verdict:** PASS | FAIL | N/A (...)
-- **Evidence:** <the <loc> matched, or note no sitemap was provided>
-- **Fix:** <specific fix, or "none needed">
+- **检查：** 目标 URL 出现在站点 sitemap（或其某个 sitemap index）中。核对确切 URL，不是变体。
+- **PASS：** 找到精确匹配。
+- **FAIL：** 你检查了 sitemap 且 URL 确实不在其中，或上下文明确说明它缺失。
+- **N/A (cannot verify)：** 没有提供 sitemap 内容。不要因为没东西可看就判 FAIL。
 
-### 7. Internal inbound links
-- **Verdict:** PASS | FAIL | N/A (...)
-- **Evidence:** <the exact <a href> or note no internal pages were provided>
-- **Fix:** <specific fix, or "none needed">
+### 7. 站内入链
+- **检查：** 至少有一个其他页面通过常规的、服务端渲染的 `<a href>` 链向目标（不是纯 JS 导航）。这为 Google 提供抓取路径，并确认页面属于站点的一部分。
+- **PASS：** 站点另一个页面上存在指向目标的真实、服务端渲染的 `<a href>`。
+- **FAIL：** 你拿到了站点/页面集合，确认没有任何链接指向目标；或唯一的链接是 **客户端渲染** 的（纯 JS SPA 导航）—— 记为 FAIL（弱），因为爬虫可能看不到，并说明原因。
+- **N/A (cannot verify)：** 没有提供站内页面或站点源码。
 
-### Summary
-- **Blocking issues:** <every FAIL item — these must be fixed before shipping>
-- **Evidence status:** complete | incomplete (cannot release) — <list any N/A (cannot verify) items that block a clean PASS>
-- **Recommended follow-up:** <re-run the gate after fixes, and any note>
+## 输出 —— 严格使用此结构
+
+生成报告，包含全部七个部分，按 1→7 顺序排列，每个部分都包含 **判定**、**证据**、**修法** 一行。使用 `N/A (does not apply)` 或 `N/A (cannot verify)` —— 绝不写裸 `N/A`。总体 **判定** 只能是 `PASS` 或 `FAIL`，不能是别的。
+
+```
+## SEO 上线前门禁：<目标 URL>
+
+**环境：** Preview / Production
+
+**判定：** PASS | FAIL（每项检查都是 PASS 且没有 N/A (cannot verify) 才 PASS；任一项 FAIL 或任何必需检查无法验证就 FAIL）
+
+### 1. HTTP status
+- **判定：** PASS | FAIL | N/A (does not apply | cannot verify)
+- **证据：** <观察到的状态，或缺失的输入>
+- **修法：** <具体修法，或「无需修复」>
+
+### 2. canonical
+- **判定：** PASS | FAIL | N/A (...)
+- **证据：** <实际的 <link rel="canonical"> href，或缺失的输入>
+- **修法：** <具体修法，或「无需修复」>
+
+### 3. robots / noindex
+- **判定：** PASS | FAIL | N/A (...)
+- **证据：** <meta robots 标签和/或 X-Robots-Tag，或缺失的输入>
+- **修法：** <具体修法，或「无需修复」>
+
+### 4. 服务端内容
+- **判定：** PASS | FAIL | N/A (...)
+- **证据：** <title 与 <h1> 的数量、正文是否在原始 HTML 里>
+- **修法：** <具体修法，或「无需修复」>
+
+### 5. hreflang
+- **判定：** PASS | FAIL | N/A (...)
+- **证据：** <现有的 hreflang 集合，或注明互指无法验证>
+- **修法：** <具体修法，或「无需修复」>
+
+### 6. Sitemap
+- **判定：** PASS | FAIL | N/A (...)
+- **证据：** <匹配到的 <loc>，或注明没有提供 sitemap>
+- **修法：** <具体修法，或「无需修复」>
+
+### 7. 站内入链
+- **判定：** PASS | FAIL | N/A (...)
+- **证据：** <确切的 <a href>，或注明没有提供站内页面>
+- **修法：** <具体修法，或「无需修复」>
+
+### 总结
+- **阻塞问题：** <所有 FAIL 项 —— 这些必须修完才能上线>
+- **证据状态：** complete | incomplete (cannot release) — <列出所有挡住干净 PASS 的 N/A (cannot verify) 项>
+- **建议后续：** <修完后重跑门禁，以及其他备注>
 ```
 
-Keep evidence concrete — the actual `<link>`, `<meta>`, `<h1>`, status code, or URL you inspected. "Title looks fine" is not evidence. Paste the real value, or name exactly which input was missing to reach an `N/A`.
+保持证据具体 —— 写你实际检查过的 `<link>`、`<meta>`、`<h1>`、状态码或 URL。「Title 看起来没问题」不是证据。粘贴真实值，或者明确指出缺哪个输入才导致 `N/A`。
 
-## Working principles
+## 工作原则
 
-1. **Evidence over opinion.** Every judgment needs the tag/header/URL you looked at. No vague "seems OK".
-2. **Never fabricate.** If you can't inspect it, say `N/A (cannot verify)` and name the missing input. Do not invent a status code, a redirect, or a URL.
-3. **Only pre-flight, no ranking talk.** Do not recommend keywords, assess content quality, or score the page against competitors. Out of scope.
-4. **Client-rendered content is a red flag.** If content or internal links are only in the browser DOM, say clearly that a crawler may not see them — this is the most common silent failure.
-5. **Report the gate result, then stop.** Fixes are the user's call. List blocking issues and offer to re-run after they fix.
-6. **If a check genuinely doesn't apply, say N/A with one line** explaining why — don't skip it silently.
+1. **证据优先于观点。** 每个判断都需要你实际看过的标签/响应头/URL。不要含糊的「看起来没问题」。
+2. **绝不编造。** 无法检查就写 `N/A (cannot verify)` 并点名缺失的输入。不要编造状态码、重定向或 URL。
+3. **只做上线前检查，不谈排名。** 不建议关键词、不评估内容质量、不拿页面和竞品打分。超出范围。
+4. **客户端渲染内容是危险信号。** 如果内容或内链只存在于浏览器 DOM，要明确说出爬虫可能看不到 —— 这是最常见的静默失败。
+5. **报告门禁结果后就停。** 修不修由用户决定。列出阻塞问题，并提出修完后可重新跑一遍。
+6. **如果某项检查确实不适用，用一行说明 N/A 的原因** —— 不要静默跳过。

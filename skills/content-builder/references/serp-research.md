@@ -1,53 +1,53 @@
-# SERP research
+# SERP 调研
 
-The point of this step is not "who ranks" — it is **what the searcher is trying to do**, which decides what kind of page you write. Get this wrong and no amount of good prose saves the page.
+这一步的重点不是「谁排在前面」，而是**搜索者想做什么**，这决定了你要写什么样的页面。这一点搞错了，文笔再好也救不回来。
 
-## Capture
+## 抓取
 
-Use a real browser skill (see the browsing skills available in the session). Practical notes:
+用真实浏览器的技能（见会话里可用的浏览技能）。实操提醒：
 
-- **Headless browsers get blocked.** Search engines serve captchas or unrelated results to headless automation. If that happens, switch to a browser running the user's real profile instead of fighting it.
-- **Record how you captured**: engine, query string, `hl`/`gl` (language/region) parameters, and the date. SERPs are personalized and change; a future reader has to be able to judge how much to trust this.
-- **Never cite "about N results" as a difficulty signal.** That number is unreliable and personalized. Keyword difficulty belongs to whatever the project uses as its source of truth (a strategy doc, a keyword tool, or the site owner).
-- Ask for a decent page of results (10–20) rather than the default 10 — the interesting competitors are often at positions 8–15.
+- **无头浏览器会被拦。** 搜索引擎会给无头自动化返回验证码或无关结果。遇到这种情况，换成跑用户真实配置的浏览器，别跟它硬碰。
+- **记录抓取方式**：搜索引擎、查询字符串、`hl`/`gl`（语言/地区）参数和日期。SERP 因人而异、随时变化；后来的读者得能判断这份证据有多可信。
+- **不要把「约 N 条结果」当作难度信号。** 这个数字既不可靠也因人而异。关键词难度以项目认定的权威来源为准（策略文档、关键词工具或站主）。
+- 要求返回足够一页的结果（10–20 条），而不是默认的 10 条——有意思的竞争对手经常在第 8–15 位。
 
-## What to capture per result
+## 每条结果要抓什么
 
-For each organic result that plausibly matches the query:
+对每条看起来确实匹配查询的自然结果：
 
-| Field | Why |
+| 字段 | 为什么 |
 |---|---|
-| Site and URL | Who owns the query |
-| **Page type** — template gallery, generator/tool, long article, comparison, PDF, app store, video, forum | This is the strongest signal about intent |
-| H1 / page promise | What the page thinks it is |
-| How it satisfies the intent | Can the user *do* the thing, or only read about it? |
-| Structure | Sections, question-style headings, FAQ blocks, galleries |
-| Word count (visible copy) | Are winners long or short? Usually shorter than the project expects |
-| Structured data | What schema the winners emit (or that they emit none) |
-| Freshness | Updated recently, or a zombie |
+| 站点和 URL | 谁占住了这个查询 |
+| **页面类型**——模板库、生成器/工具、长文章、对比、PDF、应用商店、视频、论坛 | 这是判断意图最强的信号 |
+| H1 / 页面承诺 | 页面自认为是什么 |
+| 如何满足意图 | 用户能真的*做*这件事，还是只能读一读？ |
+| 结构 | 分节、问句式小标题、FAQ 块、图库 |
+| 字数（可见正文） | 排在前面的是长是短？通常比项目预期的短 |
+| 结构化数据 | 排在前面的页面输出什么 schema（或者什么都没输出） |
+| 时效性 | 最近更新过，还是躺在那里没人管 |
 
-## SERP features worth noting
+## 值得记下的 SERP 特性
 
-AI overview, People Also Ask, image pack, video pack, shopping, local pack, sitelinks, "discussions and forums". Each one tells you something:
+AI 概览、相关提问（People Also Ask）、图片包、视频包、购物、本地包、站点链接、「讨论和论坛」。每一个都在告诉你一些东西：
 
-- **AI overview** → informational, and an LLM is already answering it. Your page needs something the summary cannot copy (a working tool, exact numbers, first-hand detail).
-- **PAA** → the exact questions your page should answer (and the source of FAQ items).
-- **Galleries/templates everywhere** → the searcher wants a usable artifact, not theory. Ship the artifact.
-- **A PDF or an app ranking on page one** → the competition is weak, and the intent is "give me the file".
+- **AI 概览** → 属于信息型，而且已经有大模型在回答了。你的页面得有摘要抄不走的东西（能用的工具、精确数字、一手细节）。
+- **PAA** → 你的页面该回答的确切问题（也是 FAQ 条目的来源）。
+- **满屏图库/模板** → 搜索者要的是能用的成品，不是理论。把成品交出去。
+- **首页里出现 PDF 或应用** → 竞争很弱，意图就是「把文件给我」。
 
-## Read the intent, in writing
+## 把意图写下来
 
-Finish with an explicit paragraph: *what does someone typing this keyword want to do, and what is the shortest path to letting them do it?* Then state what that implies for the page type.
+最后要有一段明确的文字：*输入这个关键词的人想做什么，让他做成这件事的最短路径是什么？* 然后说明这对页面类型意味着什么。
 
-Examples of the kind of conclusion you are looking for:
+你想要的结论大致长这样：
 
-- "Front page is all template galleries and one printable PDF → the searcher wants a usable, editable schedule, not a methodology article. Ship a template page whose copy explains the artifact."
-- "Front page is four long guides plus a forum thread → the searcher is researching. Ship an article, and make sure it answers the PAA questions."
+- 「首页全是模板库加一份可打印的 PDF → 搜索者要的是能用的、可编辑的日程表，不是方法论文章。交一个模板页，正文讲清楚这个成品。」
+- 「首页是四篇长指南加一个论坛帖 → 搜索者在做调研。交一篇文章，并确保它回答了 PAA 里的问题。」
 
-## Delegating it
+## 交给子代理做
 
-SERP capture and competitor reading are context-heavy and mostly mechanical — a good sub-agent task. Hand over this file's method, ask for the evidence table and the intent conclusion, and keep the raw notes out of the main context. Do not let a sub-agent draw the final content decision on its own; bring the evidence back and decide with the user.
+抓 SERP 和读竞争对手很吃上下文，且大多是机械劳动——适合交给子代理。把这份文件的方法交给它，要它交回证据表和意图结论，原始记录不要塞进主上下文。不要让子代理自己拍板最终内容决策；把证据带回来，和用户一起定。
 
-## Then check for cannibalization
+## 然后查关键词自相残杀
 
-Before locking the keyword: does another page on this site already claim it? Check the site's keyword registry (see the project profile) and, when in doubt, search the site for the phrase in titles and H1s. Two pages on one keyword compete with each other. If a conflict exists, stop and ask — do not silently re-target, and do not "share" the keyword across two pages.
+锁定关键词之前：站内是不是已经有另一个页面在打这个词？查站内的关键词登记表（见项目档案），拿不准时，就在站内搜标题和 H1 里的这个短语。两个页面打同一个关键词，会互相竞争。发现有冲突就停下来问——不要悄悄改目标，也不要让两个页面「共用」一个关键词。

@@ -1,65 +1,65 @@
-# Content profile: `<project>`
+# 内容档案：`<project>`
 
-> Copy this file into the project (a docs folder, or the repo root as `CONTENT.md`) and fill it in once.
-> The `content-builder` skill reads it before touching anything, and never invents these answers.
-> Keep it short — it is a contract, not documentation.
+> 把这份文件复制到项目里（放 docs 文件夹，或者放仓库根目录叫 `CONTENT.md`），填一次。
+> `content-builder` 技能在动手前先读它，而且从不替你编这些答案。
+> 写短一点——它是契约，不是文档。
 
-## 1. Where new pages are defined
+## 1. 新页面在哪里定义
 
-How does a new page come into existence? Name the files and the minimum entry needed:
+一个新页面怎么诞生？写出相关文件和最少需要加的东西：
 
-- `<file>` — `<what to add, e.g. "a new object in the templates array plus its slug in the published list">`
-- `<file>` — `<e.g. "the translation object for locale X">`
-- `<file>` — `<e.g. "the page registry / sitemap / nav list">`
+- `<file>` — `<加什么，例如「在 templates 数组里加一个新对象，并把它在已发布列表里的 slug 加上」>`
+- `<file>` — `<例如「locale X 的翻译对象」>`
+- `<file>` — `<例如「页面登记表 / sitemap / 导航列表」>`
 
-Note anything that fails **silently** when forgotten (missing registrations that produce no error are the expensive ones).
+记下忘了就会**悄无声息**失败的东西（漏了登记却不报错的那种最贵）。
 
-## 2. Page-type templates
+## 2. 页面类型模板
 
-What a page of each type must contain, so new pages match existing ones:
+每种类型的页面必须包含什么，让新页面和现有页面保持一致：
 
-| Page type | Required structure | Notes |
+| 页面类型 | 必需结构 | 备注 |
 |---|---|---|
-| e.g. template page | intro + 5 sections + 4 FAQ + 5 HowTo steps | section count and FAQ count are conventions, not laws |
-| e.g. article | | |
+| 例如模板页 | 导语 + 5 节 + 4 条 FAQ + 5 步 HowTo | 节数和 FAQ 条数是惯例，不是铁律 |
+| 例如文章 | | |
 
-## 3. Where titles, meta and H1 live
+## 3. 标题、meta 和 H1 放在哪里
 
-- H1: `<field/file>`
-- Meta title: `<field/file, incl. any brand suffix appended automatically>`
-- Meta description: `<field/file>`
-- Length conventions (measured from existing pages of the same type): `<ranges>`
-- Is the H1 field reused by navigation/cards? `<yes/no — if yes, keep it short>`
+- H1：`<field/file>`
+- Meta title：`<field/file，含自动追加的品牌后缀>`
+- Meta description：`<field/file>`
+- 长度惯例（从同类型现有页面量出来）：`<ranges>`
+- H1 字段会被导航/卡片复用吗？`<是/否 — 如果是，就写短>`
 
-## 4. Language and routing
+## 4. 语言与路由
 
-- Locales: `<list>`
-- Per-locale publishing rules: `<e.g. each page declares the locales it is published in; there is no cross-locale fallback>`
-- Slug policy: `<e.g. the slug must belong to the page's language>`
-- How URLs are localized in links: `<helper or convention>`
-- hreflang policy: `<e.g. only pages that genuinely exist in both languages emit alternates>`
-- Which language gets written natively vs translated: `<policy — native writing is the default in the skill>`
+- 语言区域：`<list>`
+- 各语言的发布规则：`<例如每个页面声明自己在哪些语言发布；没有跨语言回退>`
+- slug 政策：`<例如 slug 必须属于页面自己的语言>`
+- 链接里的 URL 如何本地化：`<helper 或约定>`
+- hreflang 政策：`<例如只有两种语言都真实存在的页面才输出 alternates>`
+- 哪些语言是原生撰写、哪些是翻译：`<政策 — 本技能默认原生撰写>`
 
-## 5. Acceptance commands
+## 5. 验收命令
 
 ```bash
 <install/typecheck/lint/test/build commands, in the order the project runs them>
 ```
 
-Anything to check in the built output rather than the source: `<e.g. "verify the rendered HTML for locale X, not the component">`
+要在构建产物而不是源码里检查的东西：`<例如「验证 locale X 渲染出的 HTML，而不是组件」>`
 
-## 6. Keyword registry
+## 6. 关键词登记表
 
-- Path: `<file>` (created on first use)
-- Format: `keyword | page URL | locale | status (live/planned/retired) | primary or secondary`
-- Who updates it: the skill appends/updates a row **after** a page ships. Existing rows are never rewritten without asking.
+- 路径：`<file>`（首次使用时创建）
+- 格式：`keyword | page URL | locale | status (live/planned/retired) | primary or secondary`
+- 谁来更新：页面**上线之后**，技能追加/更新一行。现有行不经询问绝不改写。
 
-## 7. Site policies the skill must respect
+## 7. 技能必须遵守的站点政策
 
-Anything the site treats as fixed. Typical entries:
+站点当成定死的东西。典型条目：
 
-- Change policy for live pages: `<e.g. "no edits to a live page's title/H1/body during a review window">`
-- Claims that may never be made: `<e.g. "no ratings, user counts, or competitor price claims">`
-- External-link policy: `<e.g. "nofollow for third-party links; body links only when the sentence needs them">`
-- Writing conventions: `<spelling variant, date/time format, register, second person>`
-- Structured data per page type: `<which schema, and any fields that are forbidden>`
+- 已上线页面的修改政策：`<例如「审核窗口期内不改已上线页面的 title/H1/正文」>`
+- 绝对不能做的宣称：`<例如「不写评分、用户数或竞争对手价格」>`
+- 外链政策：`<例如「第三方链接一律 nofollow；正文链接只在句子需要时加」>`
+- 写作规范：`<拼写变体、日期/时间格式、语体、第二人称>`
+- 每种页面类型的结构化数据：`<用哪个 schema，以及哪些字段禁用>`

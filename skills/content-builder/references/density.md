@@ -1,52 +1,52 @@
-# Density
+# 密度
 
-## The formula
+## 公式
 
 ```
 density     = (occurrences x keyword_length) / total_words
 occurrences = total_words x target_density / keyword_length
 ```
 
-- `keyword_length` counts **real words as 1** and **function words as 0.5**.
-  `PDF to Word` → 1 + 0.5 + 1 = **2.5**. `horario de clases` → 1 + 0.5 + 1 = **2.5**.
-- `target_density` defaults to **2%**; **1%–3%** is a reasonable band.
-- Function words = prepositions, articles, conjunctions — the words that carry no topic. `de`, `to`, `a`, `the`, `and`, `y`, `o`. The list is per language and lives in the script (overridable).
+- `keyword_length` 的算法是**实词记 1、虚词记 0.5**。
+  `PDF to Word` → 1 + 0.5 + 1 = **2.5**。`horario de clases` → 1 + 0.5 + 1 = **2.5**。
+- `target_density` 默认 **2%**；**1%–3%** 是合理区间。
+- 虚词 = 介词、冠词、连词——不承载话题的词。`de`、`to`、`a`、`the`、`and`、`y`、`o`。词表按语言分开，放在脚本里（可覆盖）。
 
-Worked examples, 1,000 words:
+以 1,000 字为例：
 
-| Keyword | length | occurrences at 2% |
+| 关键词 | 长度 | 2% 时的出现次数 |
 |---|---|---|
 | `schedules` | 1 | 20 |
 | `class schedule` | 2 | 10 |
 | `PDF to Word` | 2.5 | 8 |
 | `horario de clases` | 2.5 | 8 |
 
-Why not the plain "occurrences / words" formula? It punishes long-tail keywords. `PDF to Word` counted as one unit at 2% would demand 20 mentions of the whole phrase in 1,000 words, which reads like spam and is impossible to do naturally. Weighting by length is what makes a multi-word keyword and a single-word keyword comparable.
+为什么不用简单的「出现次数 / 字数」公式？它会惩罚长尾关键词。`PDF to Word` 若按 1 个单位、2% 来算，1,000 字里就得出现 20 次整条短语，读起来像垃圾信息，自然写作根本做不到。按长度加权，才能让多词关键词和单词关键词可以相互比较。
 
-## The numbers are a target, not a cage
+## 数字是目标，不是牢笼
 
-The band exists to catch two failures — a page nobody can tell is about the keyword, and a page that reads like it was written by a metronome. It is not a score to optimize. **The prose wins ties.** If the natural sentence needs the phrase and you are at the top of the band, keep the sentence and cut a weaker mention elsewhere.
+这个区间是为了抓住两种失败——读者看不出页面在讲这个关键词，以及页面读起来像节拍器写的。它不是用来刷的分数。**句子通顺优先。** 如果自然的句子就需要这个短语，而你已经在区间上限，那就保留这句话，去别处删掉一处更弱的提及。
 
-## What counts as the page
+## 什么算「页面」的内容
 
-The denominator is the **visible copy a reader and a crawler actually get**: H1, intro, section headings, paragraphs, bullets, FAQ, HowTo.
+分母是**读者和爬虫实际拿到的可见正文**：H1、导语、小节标题、段落、列表项、FAQ、HowTo。
 
-- Exclude meta fields (title tag, meta description) — they are not page copy.
-- Exclude fields that are rendered only on the client after hydration, if the site pre-renders its pages: whatever is not in the pre-rendered output is not what a first crawl sees. Check the built artifact rather than assuming.
-- Exclude navigation, footer and boilerplate **for the page-level number**, but be aware they exist: a whole-document count will differ from a copy-only count. Decide which number you are quoting and keep it consistent across pages.
+- 排除 meta 字段（title 标签、meta description）——它们不是页面正文。
+- 如果站点做了预渲染，排除只在客户端水合后才渲染的字段：预渲染输出里没有的，就是第一次抓取看不到的。去查构建产物，别凭假设。
+- **页面级数字**排除导航、页脚和模板化套话，但要知道它们的存在：整篇文档计数和纯正文计数会不一样。明确你报的是哪个数，并在各页面之间保持一致。
 
-## Slices: the small-sample trap
+## 切片：小样本陷阱
 
-Report at least two slices — the body, and the question/answer blocks — plus the whole page. But **a slice under ~300 words cannot support a density verdict**: one hit in 40 words is "6%" and means nothing. For small slices, check the **occurrence count** (is the keyword present at all, is it spread out) and skip the per-1000 math. The script enforces this with `--min-sample`.
+至少报两个切片——正文，以及问答块——再加上整页。但**约 300 字以下的切片撑不起密度结论**：40 字里出现 1 次就是「6%」，毫无意义。小切片就看**出现次数**（关键词到底在不在、分布开没有），每千字折算那套跳过。脚本用 `--min-sample` 强制这一点。
 
-## Anti-stuffing checks that the numbers cannot make
+## 数字替代不了的防堆砌检查
 
-- Not every heading needs the keyword. Hit it in the H1 and in a minority of section headings; forcing it into all of them is the most common tell.
-- No single section should be saturated. If one section holds half the mentions, redistribute.
-- Variants matter. If the exact phrase appears 8 times, related natural phrasing ("el horario", "tu semana", "las clases") should appear at least as often. This one is checked by reading, not by script.
-- Read the page aloud. If a sentence exists only to carry the keyword, delete the sentence.
+- 不是每个小标题都要有关键词。在 H1 和少数几个小节标题里命中即可；硬塞进所有标题是最常见的破绽。
+- 任何一节都不该饱和。如果一半的提及都挤在一节里，就重新分配。
+- 变体很重要。精确短语出现 8 次的话，相关的自然说法（"el horario"、"tu semana"、"las clases"）至少也该出现这么多次。这条靠读，不靠脚本检查。
+- 把页面读出声。如果一句话只为塞关键词存在，就删掉这句。
 
-## Running the script
+## 运行脚本
 
 ```bash
 # budget before writing
@@ -60,6 +60,6 @@ node scripts/density.mjs --keyword "horario de clases" --lang es \
   --text "body=body.txt" --text "faq=faq.txt" --json
 ```
 
-Output: words, hits, density, suggested hit count with its band, and a verdict. `--min-sample N` (default 300) raises or lowers the small-sample threshold; `--function-words "a,the"` replaces the language preset; `--lang` ships `en` and `es` today (add a list for a new language rather than fighting the preset).
+输出：字数、命中数、密度、建议命中数及其区间，以及结论。`--min-sample N`（默认 300）调高或调低小样本阈值；`--function-words "a,the"` 替换该语言的预设词表；`--lang` 目前内置 `en` 和 `es`（加新语言就加一份词表，别跟预设较劲）。
 
-Report the numbers verbatim when asking for approval. "Density looks fine" is not a report; `987 words, 9 hits, 2.29%, band 4–12` is.
+请用户确认时，原样报出数字。「密度看着还行」不算报告；`987 words, 9 hits, 2.29%, band 4–12` 才算。

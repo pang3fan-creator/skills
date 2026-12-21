@@ -1,40 +1,40 @@
-# Internal links
+# 内链
 
-Links are content, not plumbing. Three rules are non-negotiable; the rest is judgement.
+链接是内容，不是管道。三条规则没得商量，其余看判断。
 
-## 1. Same language as the page
+## 1. 与页面同语言
 
-A page must link to pages in its **own language**, resolved correctly. On localized sites this is where the classic bug lives: a hardcoded root (`/`) inside a shared header, breadcrumb, footer or call-to-action. On every translated page it quietly sends readers — and the page's accumulated internal link equity — back to the default-language version of the site.
+页面必须链接到**同语言**的页面，而且要解析正确。本地化站点上，经典 bug 就住在这里：共享的页头、面包屑、页脚或行动按钮里写死了根路径（`/`）。在每个翻译页面上，它都悄悄把读者——以及这个页面攒下的内链权重——送回站点的默认语言版本。
 
-Checklist:
+清单：
 
-- Header logo, footer logo, breadcrumb "home", navigation items, call-to-action buttons, and **in-body links**.
-- Do not just inspect the code: **read the rendered output of a localized page** and look for links pointing at the un-localized root. It is invisible in a source diff of the page you are writing, because the bug lives in a shared component.
-- Watch the two failure directions: a link that should be localized but is not, and a path that is already localized and gets prefixed twice.
+- 页头 logo、页脚 logo、面包屑里的「首页」、导航项、行动按钮，以及**正文内链接**。
+- 不要只看代码：**读一读某个本地化页面的渲染输出**，找指向未本地化根路径的链接。它在你正在写的页面的源码 diff 里是看不见的，因为 bug 住在共享组件里。
+- 注意两个出错方向：该本地化却没本地化的链接，以及已经本地化、又被加了两次前缀的路径。
 
-## 2. The new page must not be an orphan
+## 2. 新页面不能成为孤儿页
 
-Find its inlinks **before** publishing and name them in the outline. Two common false assumptions:
+发布**之前**就找好它的入链，并在大纲里写明。两个常见的错误假设：
 
-- **Navigation menus may not produce crawlable links.** A dropdown rendered only when a menu is open is often absent from the pre-rendered HTML, so it gives crawlers nothing. Verify against the built output, not the component source.
-- **A sitemap entry is discovery, not authority.** It gets the URL found; it does not pass internal weight.
+- **导航菜单不一定产生可抓取的链接。** 只有打开菜单才渲染的下拉，常常不在预渲染 HTML 里，爬虫什么也拿不到。对着构建产物验证，别看组件源码。
+- **sitemap 里有一条是「被发现」，不是「权重」。** 它让 URL 被找到，不传递站内权重。
 
-The minimum accepted answer is one crawlable inlink from an indexable page. Better: the most relevant hub page (a category, index or parent page) plus the site's own registry/nav surfaces when the site maintains them.
+可接受的最低标准：至少有一个来自可索引页面的可抓取入链。更好的是：最相关的枢纽页（分类页、索引页或父页面），再加上站点自己维护的登记表/导航入口（如果站点有的话）。
 
-## 3. Outbound links only when the sentence needs them
+## 3. 句子需要才放外链
 
-External links are not decoration and not link-building. If the paragraph works without the link, delete the link. When you do add one:
+外链不是装饰，也不是做外链。段落去掉这个链接照样成立，就删掉链接。确实要加时：
 
-- Do not trade links, do not add "friendly links" blocks, and do not add badge walls.
-- Keep irrelevant external links out of the copy; they dilute the page's topic.
-- Follow the site's policy on `nofollow` — most third-party or promotional links should carry it, and the project profile is the source of truth.
+- 不换链，不加「友情链接」块，不加徽章墙。
+- 不相关的站外链接不要放正文；它们会稀释页面主题。
+- 遵守站点关于 `nofollow` 的政策——大多数第三方或推广链接都该加，项目档案是权威来源。
 
-## Judgement calls (keep some flexibility)
+## 凭判断拿主意的地方（留点灵活度）
 
-- Anchor text should be what a reader would search or expect — descriptive beats "click here" — and you should avoid stacking the *exact* same anchor string everywhere. This is a style preference, not a testable rule; use your judgement.
-- Prefer links to the closest relatives of the page (the parent hub, the sibling page answering the neighbouring question, the next step in the user's task). Up-and-down links inside the page's own cluster beat random outbound links.
-- If two pages are adjacent (easy to confuse), state the boundary in both places and use **different anchor text** for each, so search engines get a clear signal about which page owns which question.
+- 锚文本该是读者会去搜、或者预期看到的——描述性文本胜过「点击这里」——并且避免满篇堆*完全*相同的锚字符串。这是风格偏好，不是可测试的规则；自己拿主意。
+- 优先链到跟这个页面关系最近的页面（父级枢纽页、回答相邻问题的兄弟页、用户任务的下一步）。页面自己集群里的上下行链接胜过随机外链。
+- 两个页面相邻（容易混淆）时，两边都写清边界，并且各用**不同的锚文本**，让搜索引擎清楚地知道哪个页面负责哪个问题。
 
-## Reporting
+## 汇报
 
-During the third gate, report the link inventory: outbound links with their targets, and the confirmed inlinks. If the page has an inlink only from a listing page, say so plainly — that is a real (if acceptable) weakness, not something to gloss over.
+在第三道关口，汇报链接清单：出链及其目标，以及已确认的入链。如果这个页面只有列表页过来的入链，就直说——那是真实的（虽然可接受的）弱点，不要糊弄过去。

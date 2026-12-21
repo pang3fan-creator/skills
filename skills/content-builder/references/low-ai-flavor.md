@@ -1,39 +1,39 @@
-# Low AI flavor
+# 降低 AI 味
 
-The requirement is "a human would have written this". How you get there depends on the piece, the language and the reader — so treat everything below as **patterns to reach for, not a checklist to satisfy**. A page that mechanically avoids every phrase on a banned list while keeping machine-shaped paragraphs still reads like a machine.
+要求是「这得是人写的」。怎么做到取决于这篇稿子、语言和读者——所以下面所有内容都当成**可以借鉴的模式，而不是要逐条打勾的清单**。就算机械地避开了禁用词表上的每一个短语，段落结构还是机器样，读起来照样像机器。
 
-## What makes text read as machine-written
+## 什么让文字读起来像机器写的
 
-- **Symmetric paragraphs.** Every paragraph opens with a thesis, gives an example, closes with a summary. Real writing is uneven.
-- **Tricolons everywhere.** Three-item lists, three-clause sentences, repeated across the page. Once is fine; as a rhythm it is a tell.
-- **Scaffolding phrases**: "In conclusion", "It's important to note", "In today's world", "When it comes to", "not only … but also", "delve into", "unlock the power of", "seamlessly", "robust", "elevate". In Spanish: "En resumen", "Es importante destacar", "Cabe mencionar", "En el mundo actual", "sumérgete", "descubre el poder de". Every language has its own set — see `languages/`.
-- **Em-dash chains** and identical sentence lengths.
-- **Abstraction with no scene.** "Managing schedules can be challenging" vs "changing an elective in October means redoing half the week by hand".
-- **Hedged, safe, unopinionated** statements that could apply to anything.
-- **Perfect completeness.** Real pages leave some things unsaid because the writer knew the reader would fill them in.
+- **对称段落。** 每段都是先亮观点、再举例子、最后总结。真正的人写的文字是不均匀的。
+- **到处都是三连。** 三项目列表、三从句句子，整页反复出现。出现一次没问题；成了节奏就是破绽。
+- **搭架子的短语**："In conclusion"、"It's important to note"、"In today's world"、"When it comes to"、"not only … but also"、"delve into"、"unlock the power of"、"seamlessly"、"robust"、"elevate"。西班牙语里："En resumen"、"Es importante destacar"、"Cabe mencionar"、"En el mundo actual"、"sumérgete"、"descubre el poder de"。每种语言都有一套——见 `languages/`。
+- **破折号连用**和长度雷同的句子。
+- **没有场景的抽象。** "Managing schedules can be challenging" 对比 "changing an elective in October means redoing half the week by hand"。
+- **打太极、安全、没有立场**的陈述，套到什么上都能用。
+- **完美完整。** 真实的页面会有些话不说，因为作者知道读者自己能补全。
 
-## What pushes text toward human
+## 什么让文字更像人写的
 
-- **Concrete scenes and real nouns.** One specific situation beats three generalizations.
-- **Varied sentence length**, including short sentences. A three-word sentence after two long ones reads like a person.
-- **Uneven paragraphs.** Some long, some one line.
-- **Second person**, and the site's established register (do not mix formal and informal address in one language — pick the register the site already uses).
-- **Admitting limits**: what the product does not do, what costs money, when the tool is the wrong choice. This is the single most effective anti-machine move, and it also builds trust.
-- **Opinion with a reason.** "Excel is the wrong tool here, and the reason is merged cells" beats a balanced comparison nobody believes.
-- **Verifiable specifics.** Real numbers, real names, real constraints. Numbers you cannot verify are worse than no numbers.
-- **A little friction**: a caveat, a "but", a preference. Marketing-polished prose is smooth; human prose has opinions.
+- **具体的场景和实打实的名词。** 一个具体情境胜过三句泛泛之谈。
+- **句子长短有变化**，包括短句。两个长句后面跟一个三词短句，读起来就像人。
+- **段落长短不一。** 有的长，有的就一行。
+- **第二人称**，以及站点已经确定的语体（同一种语言里不要混用敬语和口语——用站点本来就在用的那一种）。
+- **承认局限**：产品不做什么、什么要花钱、什么时候这个工具是错的选择。这是最有效的去机器味一招，还能建立信任。
+- **有理由的观点。** "Excel is the wrong tool here, and the reason is merged cells" 胜过谁都不信的平衡对比。
+- **可验证的具体信息。** 真实的数字、真实的名字、真实的限制条件。没法验证的数字比没有数字更糟。
+- **一点点摩擦**：一个提醒、一个「但是」、一个偏好。营销打磨过的文字是顺滑的；人写的文字是有立场的。
 
-## Working method
+## 工作方法
 
-1. Draft the structure first (the outline already is one), then write each section as if explaining it to one specific person you have in mind.
-2. Then read it back and delete the sentences that exist only to connect other sentences.
-3. Then check the language file for that language's particular tells.
-4. Then, if you can, read it aloud. Anything you would never say out loud gets rewritten.
+1. 先搭结构（大纲就是结构），然后写每一节时，就当在给一个你心里具体的人解释。
+2. 回头通读，删掉那些只是为了连接其他句子而存在的句子。
+3. 再查对应语言的文件，看那种语言特有的破绽。
+4. 然后如果可以，读出声。你绝不会说出口的东西就重写。
 
-## What "low AI flavor" does not mean
+## 「低 AI 味」不是什么
 
-- It does not mean injecting typos, slang or fake anecdotes.
-- It does not mean dumbing down the structure — clear headings and short paragraphs help humans too.
-- It does not override accuracy. A natural-sounding unverifiable claim is still a defect.
+- 不是往稿子里塞错别字、俚语或编造的轶事。
+- 不是把结构做糙——清晰的小标题和短段落对人也友好。
+- 不能盖过准确性。听起来自然但无法验证的说法依然是缺陷。
 
-Language-specific tell lists and register notes: `languages/<locale>.md`. If you write in a language that has no file yet, write one afterwards, from what you actually saw while drafting.
+各语言的破绽清单和语体说明：`languages/<locale>.md`。用还没建文件的语言写作，写完后根据起草时实际看到的情况补一份。

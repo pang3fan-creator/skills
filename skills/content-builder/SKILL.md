@@ -1,121 +1,121 @@
 ---
 name: content-builder
-description: Build or rewrite a content page from a keyword — SERP research, outline, copy, titles, internal links, keyword-density report. Use when the user wants new or rewritten content (landing, article, comparison, template page), says "write a page for this keyword" or "what content fits this keyword", even without mentioning SEO. Not for diagnosing existing pages (seo-audit).
+description: 按关键词做内容页：SERP 调研、大纲、成稿，产出标题、内链和关键词密度报告。用户想新建或改写内容页（落地页、文章、对比页、模板页），说「按这个词写篇文」「这个词能写什么内容」「规划内容日历」时使用，没提 SEO 也算。不用于诊断已有页面（seo-audit）。
 ---
 
-# Content Builder
+# 内容页制作
 
-One keyword in, one published page out. The pipeline is always the same:
+一个关键词进，一篇已发布的页面出。流程固定：
 
-**research the SERP → outline → user approves → write → verify → ship → observe.**
+**SERP 调研 → 大纲 → 用户确认 → 写作 → 验证 → 发布 → 观察。**
 
-What makes it work is not any single step; it is refusing to skip the boring ones. Every rule below exists because skipping it produced a worse page.
+能成事靠的不是某一步，而是不跳过那些枯燥的步骤。下面每条规则都来自「跳过它就会把页面写差」的教训。
 
-## Non-goals
+## 不做什么
 
-- **Diagnosing existing pages** → `seo-audit`.
-- **Structured-data specifics** → `schema`.
-- **Getting cited by AI answer engines** → `ai-seo`.
-- **Carrying site rules.** This skill is deliberately generic. Everything site-specific (file layout, registration steps, acceptance commands, freeze policies, claims you may not make) comes from the **project profile** — never invent it, always read it.
+- 诊断已有页面 → `seo-audit`
+- 结构化数据的细节 → `schema`
+- 被 AI 答案引擎引用 → `ai-seo`
+- 承载站点规则：本技能刻意保持通用。所有站点专属的东西（文件布局、注册步骤、验收命令、冻结策略、不能说的断言）都来自**项目档案**，不要自己编，先去读。
 
-## The nine essentials
+## 九条必守
 
-1. **One keyword per page.** Before proposing anything, check what already claims that keyword. Two pages on one keyword fight each other and both lose.
-2. **Intent first.** The SERP decides the content type — template gallery, tool, article, comparison, PDF — not what you feel like writing. If the top results are all printable templates, a long methodology essay is the wrong page.
-3. **Outline before prose, approved by the user.** Body copy is not written until the outline is approved, and every open question in the outline is answered. This gate is not a formality: it is where the expensive mistakes get caught.
-4. **Density is computed, not felt.** A page has a word budget for the keyword, derived from a formula, distributed on purpose, and reported as numbers when the draft is done.
-5. **Low AI flavor is a requirement, not a preference** — but *how* you get there depends on the piece. Do not apply a checklist mechanically; adapt to the page, the language and the reader.
-6. **Title, meta description and H1 have three different jobs.** They are not three copies of the same sentence, and each has a length the site already lives by.
-7. **Internal links are part of the content.** Same language as the page, the new page must not be an orphan, and external links only when the sentence does not work without them.
-8. **After publishing, observe.** Indexed → impressions → ranking. **No conclusions about performance before there is data**, and no redesign based on a few days of noise.
-9. **Knowledge flows back.** A new convention discovered while doing the work goes into the project profile or the site's content docs, so the next page starts smarter than this one did.
+1. **一页一个关键词。** 动手前先查这个关键词现在被谁用着。两页抢一个词，互相打架，都输。
+2. **先看意图。** 页面类型由 SERP 定——模板库、工具、文章、对比、PDF——不由你想写什么定。前十全是可打印模板时，写长篇方法论文章就是错的。
+3. **先大纲，用户确认后再写正文。** 大纲没批、大纲里的开放问题没答，不写正文。这道闸不是走形式——最贵的错在这里拦下。
+4. **密度是算出来的，不是感觉出来的。** 页面的关键词额度由公式推出，按位置分好，成稿时用数字报出来。
+5. **低 AI 味是要求，不是偏好。** 但怎么做到取决于这篇内容的语言和读者，别机械套清单。
+6. **Title、meta description、H1 是三个不同的活。** 不是同一句话抄三遍，每个都有站点在用的长度。
+7. **内链是内容的一部分。** 与页面同语言，新页面不能是孤儿页，外链只在没有它句子不成立时加。
+8. **发布之后要观察。** 收录 → 曝光 → 排名。**没数据前不下性能结论**，也别凭几天的噪声就改版。
+9. **知识要回流。** 干活时发现的新约定写进项目档案或站点内容文档，下一张页面就比这回聪明。
 
-## Phase 0 — find the project profile
+## Phase 0 — 找项目档案
 
-Everything site-specific comes from one document. Find it before doing anything else:
+所有站点专属的东西来自一份文档。先找到它，再动别的：
 
-1. Look for a content profile / content strategy file in the repo (`CONTENT.md`, `content-profile.md`, `docs/**content*`, `docs/**strategy*`, or whatever the repo's docs folder uses).
-2. Read only the sections you need now.
-3. If no profile exists, ask the six questions below, then offer to write the profile file so the next run does not have to.
+1. 在仓库里找内容档案 / 内容策略文件（`CONTENT.md`、`content-profile.md`、`docs/**content*`、`docs/**strategy*`，或仓库 docs 目录下的同类文件）。
+2. 只读眼下要用的几节。
+3. 没有档案就问下面六个问题，然后提出把档案写下来，下次不用再问。
 
-The six fields — nothing more is required:
+六个字段就够：
 
-| Field | Why it matters |
+| 字段 | 为什么要 |
 |---|---|
-| Where new pages are defined | Files/paths to touch; single source of truth matters more than elegance |
-| Page-type template | What a page of this type must contain (sections, FAQ, HowTo, schema) |
-| Where titles/meta/H1 live | Often a different file from the body copy |
-| Language and routing rules | Which locales exist, how URLs are localized, which slugs belong to which language |
-| Acceptance commands | What the project runs to prove nothing broke |
-| Registry location | Where the keyword registry lives (see Phase 1) |
+| 新页面在哪定义 | 要碰的文件/路径；单一事实来源比优雅更重要 |
+| 页面类型模板 | 这种页面必须有什么（章节、FAQ、HowTo、schema） |
+| 标题/meta/H1 在哪 | 常常跟正文不在同一个文件 |
+| 语言与路由规则 | 有哪些 locale、URL 怎么本地化、哪个 slug 属于哪个语言 |
+| 验收命令 | 项目用什么命令证明没改坏 |
+| 关键词登记表位置 | 关键词登记表在哪（见 Phase 1） |
 
-If the profile conflicts with this skill, **the profile wins.**
+档案与本技能冲突时，**以档案为准**。
 
-## Phase 1 — research
+## Phase 1 — 调研
 
-Dispatch a sub-agent for the SERP capture and competitor reading: it is context-heavy and mostly mechanical. Read `references/serp-research.md` first and hand the sub-agent its method.
+把 SERP 采集和竞品阅读派给子 Agent：这活吃上下文且多半是机械的。先把 `references/serp-research.md` 读了，把方法交给它。
 
-Deliverable: the **SERP evidence section** — how it was captured, the top organic results and their types, the SERP features present, and the intent conclusion. Keep raw evidence; later readers (including future you) will want to re-check it.
+交付物：**SERP 证据段**——怎么采的、自然搜索结果前几名及类型、出现了哪些 SERP 特性、意图结论。原始证据保留，后来的读者（包括以后的你）要能复查。
 
-**Gate 1 — keyword and positioning.** Confirm the target keyword and what kind of page this will be, and check the keyword registry for a conflict. If another page already claims it, stop and ask; never silently re-target.
+**闸门 1 — 关键词和定位。** 确认目标关键词和页面类型，并查关键词登记表有没有冲突。别的页面已经占了，就停下来问；绝不默默换词。
 
-## Phase 2 — outline (Gate 2)
+## Phase 2 — 大纲（闸门 2）
 
-Read `references/outline.md` and copy `assets/outline-template.md`. Compute the keyword budget with `references/density.md`, then distribute it across sections **before** writing any copy.
+读 `references/outline.md`，复制 `assets/outline-template.md`。用 `references/density.md` 算关键词额度，并在写正文**之前**分到各节。
 
-Write the outline to a file — a document the user can read, review and quote back at you. Embed the SERP evidence in it rather than keeping them in separate files: reviewing is much easier with the evidence next to the plan.
+大纲要写成文件——用户能读、能批注、能引用的文档。把 SERP 证据放进同一份文件，别分开放：证据挨着计划，审核才方便。
 
-**Gate 2 — approval.** Ask for it explicitly, and answer every open question in the outline before writing body copy. An unanswered question in the outline becomes a defect in the draft.
+**闸门 2 — 用户确认。** 明确请求确认；大纲里每个开放问题都要有答案，再写正文。大纲里没答的问题会变成正文里的缺陷。
 
-## Phase 3 — write
+## Phase 3 — 写作
 
-Read, as needed:
+按需读：
 
-- `references/low-ai-flavor.md` — the general patterns.
-- `references/languages/<locale>.md` — language-specific traps (load it when writing in that language; if it does not exist, write it afterwards as one of the Knowledge-flows-back items).
-- `references/titles.md` — H1 / meta title / description.
-- `references/internal-links.md` — links in and out.
+- `references/low-ai-flavor.md` — 通用模式
+- `references/languages/<locale>.md` — 该语言的坑（用那种语言写时加载；没有这个文件就在写完后补一份）
+- `references/titles.md` — H1 / meta title / description
+- `references/internal-links.md` — 内外链
 
-Rules that apply to every draft:
+每份稿子都适用的规矩：
 
-- Write in the language of the page, **natively** — never draft in one language and translate. Translation taste is the fastest way to look like every other site.
-- Stay inside the outline's word budget and keyword plan. If reality disagrees with the plan, say so and adjust the outline rather than silently drifting.
-- Verify claims. If a number, price, limit or capability cannot be checked against the site's own facts, do not state it.
+- 用页面自己的语言**原生**写——不要先写一种语言再翻译。翻译腔最容易让页面长得跟别的站一样。
+- 遵守大纲的字数预算和关键词计划。现实与计划不符就明说并改大纲，不要悄悄跑偏。
+- 核实断言。数字、价格、限制、能力，对不上站点自己的事实就不写。
 
-**Before asking for the third gate**, run the acceptance checks and report real numbers (see `references/density.md` for the command): word count, keyword occurrences, density, where the keyword landed, link inventory.
+**要第三次确认之前**，先跑验收检查并报真实数字（命令见 `references/density.md`）：字数、关键词出现次数、密度、词落在哪、链接清单。
 
-## Phase 4 — verify and ship
+## Phase 4 — 验证与发布
 
-- Run the project's acceptance commands from the profile.
-- **Verify in the artifact, not in the source.** Read the built/rendered output: text that was never rendered, links that point at the wrong locale, and markdown that leaked as literal text are invisible in a source diff and obvious in the output.
-- Verify the links resolve to the right language, the titles are within the site's length convention, and the page is reachable from at least one indexable page.
-- Update the keyword registry.
+- 跑项目档案里的验收命令。
+- **验产物，不验源码。** 读构建/渲染后的输出：没渲染出来的文字、指错语言的链接、漏出来的字面 Markdown，在源码 diff 里看不见，在产物里一眼就看出来。
+- 确认链接指向正确语言、标题在站点长度惯例内、页面至少能从一个可收录页面到达。
+- 更新关键词登记表。
 
-**Gate 3 — publish.** Committing, pushing, deploying and requesting indexing are the user's call. Always ask; never do it because the page "looks done".
+**闸门 3 — 发布。** 提交、推送、部署、请求收录都是用户说了算。永远先问；不要因为页面「看起来做完了」就自己发。
 
-## Phase 5 — observe (do not skip, do not rush)
+## Phase 5 — 观察（别跳过，也别急）
 
-Ask the site owner to request indexing for the new URL, then track the three signals: indexed → impressions → ranking. Judge the page only against pages of its own age and type, and only once the data exists. If it never gets indexed, fix the page; if it gets impressions but no clicks, fix the title and description; if it ranks and gets clicks, leave it alone and write the next page.
+请站长给新 URL 请求收录，然后盯三信号：收录 → 曝光 → 排名。只跟同年龄同类型的页面比，而且只在有数据之后。一直不被收录就修页面；有曝光没点击就修标题和 description；有排名有点击就别动，去写下一页。
 
-## Density, in one line
+## 密度公式
 
 `occurrences = total_words × target_density ÷ keyword_length`
 
-where `keyword_length` counts real words as 1 and function words (prepositions, articles, conjunctions) as 0.5 — `PDF to Word` is 2.5 — and the default target density is 2% (a 1–3% range is reasonable).
+`keyword_length` 里实词算 1，虚词（介词、冠词、连词）算 0.5——`PDF to Word` 是 2.5；默认目标密度 2%（1–3% 合理）。
 
-Full method, worked examples, slice rules and the script: `references/density.md`.
+完整方法、例子、分片规则和脚本：`references/density.md`。
 
-## References
+## 参考文件
 
-| File | Read it when |
+| 文件 | 什么时候读 |
 |---|---|
-| `references/serp-research.md` | Before capturing a SERP, or when delegating it to a sub-agent |
+| `references/serp-research.md` | 采集 SERP 前，或派给子 Agent 前 |
 | `references/outline.md` | Phase 2 |
-| `references/density.md` | Budgeting the keyword, and before the third gate |
-| `references/titles.md` | Writing the title family |
-| `references/internal-links.md` | Planning links in and out |
-| `references/low-ai-flavor.md` | Before drafting |
-| `references/languages/en.md`, `es.md` | Before drafting in that language |
-| `scripts/density.mjs` | Acceptance numbers |
+| `references/density.md` | 算关键词额度时，第三次确认前 |
+| `references/titles.md` | 写标题组时 |
+| `references/internal-links.md` | 规划内外链时 |
+| `references/low-ai-flavor.md` | 起草前 |
+| `references/languages/en.md`、`es.md` | 用该语言起草前 |
+| `scripts/density.mjs` | 验收数字 |
 | `assets/outline-template.md` | Phase 2 |
-| `assets/project-profile-template.md` | When the project has no profile yet |
+| `assets/project-profile-template.md` | 项目还没有档案时 |
