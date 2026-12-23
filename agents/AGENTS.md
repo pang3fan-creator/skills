@@ -46,7 +46,7 @@
 
 `Code Review`：
 
-- `ocr`（Open Code Review）：本机已装，审查工作区改动、提交、PR、分支对比时用；用法见 `open-code-review` 技能
+- `ocr`：本机已装，审查工作区改动、提交、PR、分支对比时用；用法见 `open-code-review` 技能，按改动范围选审查强度，控制耗时
 
 `Browser`：
 
