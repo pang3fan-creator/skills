@@ -23,6 +23,12 @@
 |------|------|
 | [local/analytics-kit.md](local/analytics-kit.md) | 面向 GSC、GA4、Clarity、Bing Webmaster、Ahrefs 和关键词难度的类型安全分析客户端 |
 
+## 文档
+
+| 文档 | 说明 |
+|------|------|
+| [docs/内容写作资料.md](docs/内容写作资料.md) | 内容写作 skill 的资料底稿：seowiki 对照、增量资料、可复用素材与待定口径 |
+
 ## 目录结构
 
 ```
