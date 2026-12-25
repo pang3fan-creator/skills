@@ -9,6 +9,7 @@
 | **content-builder** | 按关键词做内容页：从 SERP 调研、大纲确认到成稿，产出标题、内链和关键词密度报告 |
 | **eli5** | 把话题讲给五岁小孩听 |
 | **seo-preflight-gate** | 发布前 SEO 门禁：检查 H1、canonical、noindex、hreflang、sitemap、内链 |
+| **seo-tool-page-builder** | 按关键词新建工具页：SERP 立项、首屏工具、页面文案、内链与验证 |
 | **seo-webcafe** | 通过浏览器从 seo.web.cafe 获取实时 SEO 数据（关键词难度 KD、拓词、SERP、DR、估值、页面体检等） |
 
 ## 命令

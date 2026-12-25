@@ -70,6 +70,8 @@
 
 - `content-builder`：新建或改写内容页时先加载
 
+- `seo-tool-page-builder`：按关键词新建工具页时先加载
+
 - `seo-preflight-gate`：页面发布、上线前先加载
 
 - `eli5`：要把话题讲到五岁小孩能懂时先加载
