@@ -6,8 +6,8 @@
 
 | 技能 | 说明 |
 |------|------|
-| **content-builder** | 按关键词做内容页：从 SERP 调研、大纲确认到成稿，产出标题、内链和关键词密度报告 |
 | **eli5** | 把话题讲给五岁小孩听 |
+| **seo-content-page-builder** | 按关键词做内容页：批量选题规划、SERP 与意图、内容 Brief、写作与验证 |
 | **seo-preflight-gate** | 发布前 SEO 门禁：检查 H1、canonical、noindex、hreflang、sitemap、内链 |
 | **seo-tool-page-builder** | 按关键词新建工具页：SERP 立项、首屏工具、页面文案、内链与验证 |
 | **seo-webcafe** | 通过浏览器从 seo.web.cafe 获取实时 SEO 数据（关键词难度 KD、拓词、SERP、DR、估值、页面体检等） |
@@ -28,7 +28,7 @@
 
 | 文档 | 说明 |
 |------|------|
-| [docs/内容写作资料.md](docs/内容写作资料.md) | 内容写作 skill 的资料底稿：seowiki 对照、增量资料、可复用素材与待定口径 |
+| [docs/内容写作资料.md](docs/内容写作资料.md) | 内容页 skill 的资料底稿：seowiki 对照、增量资料、可复用素材与已定口径 |
 
 ## 目录结构
 

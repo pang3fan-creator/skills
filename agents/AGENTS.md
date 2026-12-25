@@ -68,7 +68,7 @@
 
 `Skills`：
 
-- `content-builder`：新建或改写内容页时先加载
+- `seo-content-page-builder`：新建或改写内容页，或做内容页选题规划时先加载
 
 - `seo-tool-page-builder`：按关键词新建工具页时先加载
 
