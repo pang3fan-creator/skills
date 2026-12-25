@@ -1,6 +1,6 @@
 ---
 name: seo-preflight-gate
-description: 发布前 SEO 门禁 —— 上线前检查页面是否可被索引（H1、canonical、noindex、hreflang、sitemap、内链）。在发布、部署或从 Preview 提到 Production 之前使用，或当被问「Google 会不会索引这个页面？」「上线前检查一下 SEO」时使用。不是排名或内容质量审计。
+description: 发布前、部署前或从 Preview 提到 Production 前，或用户问「Google 会不会索引这个页面？」「上线前检查一下 SEO」时使用：检查 H1、canonical、noindex、hreflang、sitemap、内链，确认页面可被索引。不是排名或内容质量审计。
 ---
 
 # SEO 上线前门禁

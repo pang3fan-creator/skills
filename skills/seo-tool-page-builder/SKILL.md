@@ -1,6 +1,6 @@
 ---
 name: seo-tool-page-builder
-description: 按关键词新建工具页：AI 工具、生成器、转换器、计算器或纯工具站页面。用户说「做个工具页」「把这个词做成工具」「做一个 XX 生成器/计算器」「工具页怎么建」时使用，没提 SEO 也算。不用于写内容文章（seo-content-page-builder）、诊断已有页面（seo-audit）、程序化批量页或单纯的上线前门禁（seo-preflight-gate）。
+description: 用户说「做个工具页」「把这个词做成工具」「做一个 XX 生成器/计算器」「工具页怎么建」时使用，没提 SEO 也算：按关键词新建 AI 工具、生成器、转换器、计算器或纯工具站页面。不用于写内容文章（seo-content-page-builder）、诊断已有页面（seo-audit）、程序化批量页或单纯的上线前门禁（seo-preflight-gate）。
 ---
 
 # SEO 工具页制作
